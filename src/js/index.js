@@ -347,245 +347,83 @@ function interactiveMedia() {
 }
 
 
-function videoFrames() {   
-    const frames = document.querySelector('canvas');
-    const context = frames.getContext('2d');
-    // Measure the canvas element itself (CSS stretches it over .canvasWrap) instead
-    // of window.innerWidth/innerHeight. On mobile those drift apart: 100vh is the
-    // large viewport while window.innerHeight shrinks when the URL bar is visible,
-    // which left a blank band at the bottom and forced canvas reallocs mid-scroll.
-    const canvasBox = () => ({
-        width: frames.clientWidth || window.innerWidth,
-        height: frames.clientHeight || window.innerHeight
-    });
-    // Returns true when the backing store was actually resized (resizing clears it).
-    const setCanvasSize = () => {
-        const { width, height } = canvasBox();
-        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-        const backingWidth = Math.round(width * pixelRatio);
-        const backingHeight = Math.round(height * pixelRatio);
-        // Skip redundant resizes — mobile browsers fire resize whenever the URL bar
-        // shows/hides; reallocating then wipes the canvas and makes the sequence jump.
-        if (frames.width === backingWidth && frames.height === backingHeight) return false;
-        frames.width = backingWidth;
-        frames.height = backingHeight;
-        // setTransform is idempotent (scale() would compound across repeated calls).
-        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-        return true;
-    };
-    setCanvasSize();
-    const frameCount = 122;
-    const currentFrame = (index) =>
-    `assets/sequence/frame_${(index + 1).toString().padStart(4, "0")}.jpeg`;
-    let images = [];
-    let videoFrames = { frame: 0 };
-    let imagesToLoad = frameCount;
+function initImageSequence() {
+    const section = document.querySelector("#product-sequence");
+    const canvas = section?.querySelector("#image-sequence");
+    if (!canvas) return;
 
-    const onLoad = () => {
-    imagesToLoad--;
+    const context = canvas.getContext("2d");
+    const frameCount = 192;
+    const playhead = { frame: 0 };
 
-    if (!imagesToLoad) {
-        render();
-        setupScrollTrigger();
-    }
+    // Cover-fit, equivalent to object-fit: cover
+    const render = () => {
+        const img = images[Math.round(playhead.frame)];
+        if (!img?.complete || !img.naturalWidth) return;
+
+        const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
+        const width = img.naturalWidth * scale;
+        const height = img.naturalHeight * scale;
+
+        context.drawImage(img, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
     };
-    for (let i = 0; i < frameCount; i++) {
+
+    const images = Array.from({ length: frameCount }, (_, i) => {
         const img = new Image();
-        img.onload = onLoad;
-        img.onerror = function () {
-            onLoad.call(this);
+        img.onload = () => {
+            if (i === Math.round(playhead.frame)) render();
         };
-        img.src = currentFrame(i);
-        images.push(img);
-    }
-    const render = ()=>{
-        const canvasWidth = window.innerWidth;
-        const canvasHeight = window.innerHeight;
+        img.src = `assets/sequence/frame_${String(i + 1).padStart(4, "0")}.jpg`;
+        return img;
+    });
 
-        context.clearRect(0, 0, canvasWidth, canvasHeight);
-        const img = images[videoFrames.frame];
-
-        if(img && img.complete && img.naturalWidth > 0){
-            console.log(img.naturalWidth, img.naturalHeight);
-            const imageAspect = img.naturalWidth / img.naturalHeight;
-            const canvasAspect = canvasWidth /canvasHeight;
-            let drawWdith, drawHeight, drawX, drawY;
-
-            if(imageAspect > canvasAspect){
-                drawHeight = canvasHeight;
-                drawWdith = drawHeight * imageAspect;
-                drawX = (canvasWidth - drawWdith) / 2;
-                drawY = 0;
-            }
-            else{
-                drawWdith = canvasWidth;
-                drawHeight = drawWdith / imageAspect;
-                drawX = 0;
-                drawY = (canvasHeight - drawHeight) / 2;                
-            }
-
-            context.drawImage(img, drawX, drawY, drawWdith, drawHeight);
-        }
-    }
-
-
-    // Original Image Aspect Ratio
-    // const render = () => {
-    //     const canvasWidth = window.innerWidth;
-    //     const canvasHeight = window.innerHeight;
-
-    //     context.clearRect(0, 0, canvasWidth, canvasHeight);
-    //     const img = images[videoFrames.frame];
-
-    //     if (img && img.complete && img.naturalWidth > 0) {
-    //         const imageAspect = img.naturalWidth / img.naturalHeight;
-    //         const canvasAspect = canvasWidth / canvasHeight;
-    //         let drawWidth, drawHeight, drawX, drawY;
-
-    //         if (imageAspect > canvasAspect) {
-    //         // image is wider than canvas -> fit to width, letterbox top/bottom
-    //         drawWidth = canvasWidth;
-    //         drawHeight = drawWidth / imageAspect;
-    //         drawX = 0;
-    //         drawY = (canvasHeight - drawHeight) / 2;
-    //         } else {
-    //         // image is taller than canvas -> fit to height, pillarbox left/right
-    //         drawHeight = canvasHeight;
-    //         drawWidth = drawHeight * imageAspect;
-    //         drawX = (canvasWidth - drawWidth) / 2;
-    //         drawY = 0;
-    //         }
-
-    //         context.drawImage(img, drawX, drawY, drawWidth, drawHeight);
-    //     }
-    // };
-    
-    const setupScrollTrigger = () => {
-        const panelTitle = document.querySelector('.panelTitle');
-        const contentBlock = document.querySelector('.cotent-block');
-        const panelWrap = document.querySelector('.panelWrap');
-        const panels = gsap.utils.toArray('.panel');
-        const fadeOverlay = document.querySelector('.fadeOverlay');
-        const pinnedSection = document.querySelector('.pinned__canvas');
-
-        gsap.set(panelTitle, { opacity: 0, scale: 1.3, transformOrigin: 'center center' });
-        gsap.set(fadeOverlay, { opacity: 0 });
-
-        const sequenceEnd = 0.9;
-        const scaleEnd = 0.98;
-
-        const overlayTl = gsap.timeline({ paused: true })
-            .to(fadeOverlay, { opacity: 1, duration: 0.6, ease: 'power1.out' });
-
-        let overlayShown = false;
-
-    const updateSequenceAndTitle = (progress) => {
-        const seqProgress = Math.min(progress / sequenceEnd, 1);
-        videoFrames.frame = Math.round(seqProgress * (frameCount - 1));
+    new ResizeObserver(() => {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(canvas.clientWidth * ratio);
+        canvas.height = Math.round(canvas.clientHeight * ratio);
         render();
+    }).observe(canvas);
 
-        if (progress >= sequenceEnd && !overlayShown) {
-            overlayShown = true;
-            overlayTl.play();
-        } else if (progress < sequenceEnd && overlayShown) {
-            overlayShown = false;
-            overlayTl.reverse();
-            gsap.set(panelTitle, { opacity: 0, scale: 1.3 });
-        }
+    const track = section.querySelector(".sequence-track");
+    const title = section.querySelector(".sequence-title");
+    const overlay = section.querySelector(".sequence-overlay");
+    const cards = section.querySelectorAll(".sequence-card");
 
-        if (progress > sequenceEnd) {
-            const p = gsap.utils.clamp(0, 1, (progress - sequenceEnd) / (scaleEnd - sequenceEnd));
-            gsap.set(panelTitle, { opacity: p, scale: 1.3 - 0.3 * p });
-        }
-    };
+    // Frames, then reveal. Both are scrubbed, so scrolling up reverses them in order.
+    const buildTimeline = (scrollTrigger) =>
+        gsap.timeline({ scrollTrigger: { trigger: section, start: "top top", scrub: true, ...scrollTrigger } })
+            .to(playhead, { frame: frameCount - 1, duration: 1, ease: "none", onUpdate: render })
+            .fromTo(overlay, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "none" })
+            .fromTo(title,
+                { autoAlpha: 0, scale: 1.2, transformOrigin: "left center" },
+                { autoAlpha: 1, scale: 1, duration: 0.4, ease: "none" }, "<");
 
-    gsap.matchMedia().add(
-        { isMobile: "(max-width: 767px)", isDesktop: "(min-width: 768px)" },
-        (context) => {
-            if (context.conditions.isMobile) {
-                gsap.set(panelWrap, { x: 0 });
-                gsap.set(panels, { opacity: 0 }); // hidden until title reveal completes
+    const media = gsap.matchMedia();
 
-                const sequencePortion = window.innerHeight * 2.5;
-                const scrollDistance = () => panelWrap.scrollWidth - contentBlock.offsetWidth;
-                const totalDistance = () => sequencePortion + scrollDistance() + window.innerHeight;
-                const seqFraction = () => sequencePortion / totalDistance();
+    // Mobile: pinned section, cards move horizontally
+    media.add("(max-width: 767px)", () => {
+        const distance = () => track.scrollWidth - track.clientWidth;
 
-                let panelsRevealed = false;
+        buildTimeline({
+            end: () => `+=${window.innerHeight * 2.8 + distance()}`,
+            pin: true,
+            invalidateOnRefresh: true
+        })
+            .fromTo(cards, { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "none" })
+            .to(track, { x: () => -distance(), duration: 1.2, ease: "none" });
+    });
 
-                const st = ScrollTrigger.create({
-                    trigger: ".landing_main",
-                    start: "bottom top",
-                    end: () => `+=${totalDistance()}`,
-                    pin: pinnedSection,
-                    scrub: 1,
-                    invalidateOnRefresh: true,
-                    onUpdate: (self) => {
-                        const progress = self.progress;
-                        const fraction = seqFraction();
+    // Tablet and desktop
+    media.add("(min-width: 768px)", () => {
+        buildTimeline({ end: "+=192%" });
 
-                        if (progress <= fraction) {
-                            updateSequenceAndTitle(progress / fraction);
-                            gsap.set(panelWrap, { x: 0 });
+        gsap.set(cards, { autoAlpha: 0, y: 60 });
 
-                            if (panelsRevealed) {
-                                panelsRevealed = false;
-                                gsap.to(panels, { opacity: 0, duration: 0.3, overwrite: 'auto' });
-                            }
-                        } else {
-                            updateSequenceAndTitle(1);
-
-                            if (!panelsRevealed) {
-                                panelsRevealed = true;
-                                gsap.to(panels, { opacity: 1, duration: 0.4, ease: 'power1.out', overwrite: 'auto' });
-                            }
-
-                            const hProgress = (progress - fraction) / (1 - fraction);
-                            gsap.set(panelWrap, { x: -scrollDistance() * hProgress });
-                        }
-                    }
-                });
-                return () => st.kill();
-            }
-
-            // Desktop: sequence + title runs unpinned, panels fade in independently
-            const sequenceST = ScrollTrigger.create({
-                trigger: ".landing_main",
-                start: "bottom top",
-                end: `+=${window.innerHeight * 2.5}`,
-                scrub: 1,
-                invalidateOnRefresh: true,
-                onUpdate: (self) => updateSequenceAndTitle(self.progress)
-            });
-
-            gsap.set(panels, { opacity: 0, scale: 0.95 });
-            panels.forEach((panel) => {
-                gsap.to(panel, {
-                    opacity: 1,
-                    scale: 1,
-                    duration: 0.5,
-                    ease: 'power1.out',
-                    scrollTrigger: {
-                        trigger: panel,
-                        start: "top 60%",
-                        toggleActions: "play none none reverse"
-                    }
-                });
-            });
-
-            return () => {
-                sequenceST.kill();
-                ScrollTrigger.getAll()
-                    .filter(st => panels.includes(st.trigger))
-                    .forEach(st => st.kill());
-            };
-        }
-    );
-};
-
-    window.addEventListener("resize", () => {
-        setCanvasSize();
-        render();
+        ScrollTrigger.batch(cards, {
+            start: "top 85%",
+            onEnter: (batch) => gsap.to(batch, { autoAlpha: 1, y: 0, duration: 0.8, stagger: 0.1, ease: "power2.out", overwrite: true }),
+            onLeaveBack: (batch) => gsap.to(batch, { autoAlpha: 0, y: 60, duration: 0.4, overwrite: true })
+        });
     });
 }
 
@@ -675,13 +513,455 @@ function coreSwiper_custom(){
 
 }
 
+
+function initNavigation() {
+
+  const menu = document.querySelector("#mobile-navigation");
+  const panel = document.querySelector(".mobile-navigation-panel");
+  const backdrop = document.querySelector(".mobile-navigation-backdrop");
+
+  const toggle = document.querySelector(".mobile-menu-toggle");
+  const menuLabel = document.querySelector(".menu-label");
+  const closeLabel = document.querySelector(".close-label");
+
+  const links = gsap.utils.toArray(".mobile-nav-link");
+  const info = document.querySelector(".mobile-navigation-info");
+
+  const desktopLinks = document.querySelectorAll(".desktop-nav-link");
+  const talkButton = document.querySelector(".mobile-talk-button");
+
+  if (!menu || !panel || !toggle) return;
+
+  const breakpoint = window.matchMedia("(min-width: 1024px)");
+
+  let isOpen = false;
+  let isAnimating = false;
+
+  const lenis = window.lenis;
+
+  // ----------------------------------
+  // Smooth scrolling
+  // ----------------------------------
+
+  function smoothScroll(target) {
+
+    const element = document.querySelector(target);
+
+    if (!element) return;
+
+    if (lenis?.scrollTo) {
+
+      lenis.scrollTo(element, {
+        offset: -80,
+        duration: 1.4,
+        easing: t => Math.min(
+          1,
+          1.001 - Math.pow(2, -10 * t)
+        )
+      });
+
+    } else {
+
+      element.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    }
+
+  }
+
+  // ----------------------------------
+  // Initial states
+  // ----------------------------------
+
+  gsap.set(menu, {
+    autoAlpha: 0
+  });
+
+  gsap.set(backdrop, {
+    opacity: 0
+  });
+
+  gsap.set(panel, {
+    scale: 0.05,
+    opacity: 0,
+    transformOrigin: "50% 100%"
+  });
+
+  gsap.set(links, {
+    y: 35,
+    opacity: 0
+  });
+
+  gsap.set(info, {
+    y: 20,
+    opacity: 0
+  });
+
+  // Toggle labels
+  gsap.set(menuLabel, {
+    yPercent: 0
+  });
+
+  gsap.set(closeLabel, {
+    yPercent: 100
+  });
+
+  // ----------------------------------
+  // Opening timeline
+  // ----------------------------------
+
+  const menuTimeline = gsap.timeline({
+    paused: true,
+    defaults: {
+      ease: "power3.out"
+    }
+  });
+
+  menuTimeline
+
+    .to(backdrop, {
+      opacity: 1,
+      duration: 0.55
+    }, 0)
+
+    .to(panel, {
+      scale: 1,
+      opacity: 1,
+      borderRadius: "40px",
+      duration: 0.85,
+      ease: "expo.out"
+    }, 0)
+
+    .to(links, {
+      y: 0,
+      opacity: 1,
+      duration: 0.55,
+      stagger: 0.09,
+      ease: "power3.out"
+    }, 0.4)
+
+    .to(info, {
+      y: 0,
+      opacity: 1,
+      duration: 0.5
+    }, 0.65);
+
+
+  // ----------------------------------
+  // Dedicated closing timeline
+  // ----------------------------------
+
+  const closeTimeline = gsap.timeline({
+    paused: true,
+    defaults: {
+      ease: "power2.in"
+    }
+  });
+
+  closeTimeline
+
+    .to(links, {
+      y: 15,
+      opacity: 0,
+      duration: 0.2,
+      stagger: {
+        each: 0.025,
+        from: "end"
+      }
+    }, 0)
+
+    .to(info, {
+      y: 10,
+      opacity: 0,
+      duration: 0.18
+    }, 0)
+
+    .to(panel, {
+      scale: 0.05,
+      opacity: 0,
+      duration: 0.35,
+      ease: "power3.in"
+    }, 0.08)
+
+    .to(backdrop, {
+      opacity: 0,
+      duration: 0.3
+    }, 0.1);
+
+
+  // ----------------------------------
+  // Toggle text animation
+  // ----------------------------------
+
+  function animateToggle(open) {
+
+    gsap.to(menuLabel, {
+      yPercent: open ? -100 : 0,
+      duration: 0.3,
+      ease: "power3.inOut",
+      overwrite: true
+    });
+
+    gsap.to(closeLabel, {
+      yPercent: open ? 0 : 100,
+      duration: 0.3,
+      ease: "power3.inOut",
+      overwrite: true
+    });
+
+  }
+
+
+  // ----------------------------------
+  // Open menu
+  // ----------------------------------
+
+  function openMenu() {
+
+    if (isOpen || isAnimating || breakpoint.matches) return;
+
+    isOpen = true;
+    isAnimating = true;
+
+    menu.classList.remove("invisible");
+
+    gsap.set(menu, {
+      autoAlpha: 1
+    });
+
+    toggle.setAttribute("aria-expanded", "true");
+    toggle.setAttribute("aria-label", "Close navigation");
+
+    menu.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+
+    lenis?.stop?.();
+
+    animateToggle(true);
+
+    menuTimeline.eventCallback("onComplete", () => {
+      isAnimating = false;
+    });
+
+    menuTimeline.play(0);
+
+  }
+
+
+  // ----------------------------------
+  // Close menu
+  // ----------------------------------
+
+  function closeMenu(callback) {
+
+    if (!isOpen || isAnimating) return;
+
+    isOpen = false;
+    isAnimating = true;
+
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+
+    animateToggle(false);
+
+    closeTimeline.eventCallback("onComplete", () => {
+
+      menu.classList.add("invisible");
+
+      gsap.set(menu, {
+        autoAlpha: 0
+      });
+
+      menu.setAttribute("aria-hidden", "true");
+
+      document.body.style.overflow = "";
+
+      lenis?.start?.();
+
+      isAnimating = false;
+
+      callback?.();
+
+    });
+
+    closeTimeline.restart();
+
+  }
+
+
+  // ----------------------------------
+  // Toggle button
+  // ----------------------------------
+
+  toggle.addEventListener("click", () => {
+
+    if (isAnimating) return;
+
+    if (isOpen) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+
+  });
+
+
+  // ----------------------------------
+  // Mobile navigation links
+  // ----------------------------------
+
+  links.forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      event.preventDefault();
+
+      const target = link.getAttribute("href");
+
+      closeMenu(() => {
+        smoothScroll(target);
+      });
+
+    });
+
+  });
+
+
+  // ----------------------------------
+  // Let's Talk button
+  // ----------------------------------
+
+  talkButton?.addEventListener("click", event => {
+
+    event.preventDefault();
+
+    const target = talkButton.getAttribute("href");
+
+    if (isOpen) {
+
+      closeMenu(() => {
+        smoothScroll(target);
+      });
+
+    } else {
+
+      smoothScroll(target);
+
+    }
+
+  });
+
+
+  // ----------------------------------
+  // Desktop navigation
+  // ----------------------------------
+
+  desktopLinks.forEach(link => {
+
+    link.addEventListener("click", event => {
+
+      event.preventDefault();
+
+      smoothScroll(link.getAttribute("href"));
+
+    });
+
+  });
+
+
+  // ----------------------------------
+  // Backdrop click
+  // ----------------------------------
+
+  backdrop.addEventListener("click", () => {
+    closeMenu();
+  });
+
+
+  // ----------------------------------
+  // Escape key
+  // ----------------------------------
+
+  document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape" && isOpen) {
+      closeMenu();
+    }
+
+  });
+
+
+  // ----------------------------------
+  // Desktop breakpoint reset
+  // ----------------------------------
+
+  breakpoint.addEventListener("change", event => {
+
+    if (!event.matches) return;
+
+    isOpen = false;
+    isAnimating = false;
+
+    menuTimeline.pause(0);
+    closeTimeline.pause(0);
+
+    gsap.set(menu, {
+      autoAlpha: 0
+    });
+
+    menu.classList.add("invisible");
+
+    menu.setAttribute("aria-hidden", "true");
+
+    gsap.set(panel, {
+      scale: 0.05,
+      opacity: 0
+    });
+
+    gsap.set(backdrop, {
+      opacity: 0
+    });
+
+    gsap.set(links, {
+      y: 35,
+      opacity: 0
+    });
+
+    gsap.set(info, {
+      y: 20,
+      opacity: 0
+    });
+
+    gsap.set(menuLabel, {
+      yPercent: 0
+    });
+
+    gsap.set(closeLabel, {
+      yPercent: 100
+    });
+
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-label", "Open navigation");
+
+    document.body.style.overflow = "";
+
+    lenis?.start?.();
+
+  });
+
+}
+
+
 setInitialStates();
 document.addEventListener('DOMContentLoaded', ()=>{
     initLenis();
-    // hoverFollower();
+    initNavigation();
     swiperSliders();
     initScrollAnimations();
-    videoFrames();
+    initImageSequence();
     interactiveMedia();
     coreSwiper_custom();
     window.addEventListener('load', () => ScrollTrigger.refresh());
