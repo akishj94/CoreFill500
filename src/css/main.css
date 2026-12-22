@@ -217,6 +217,12 @@ button {
     padding-inline: 0.875rem;
     max-width: 21.8125rem;
 }
+.wall_systems .wall_systems_slider .swiper-slide {
+    width: auto;
+}
+.wall_systems .wall_systems_slider .ws_slider_card {
+    max-width: 20.3125rem;
+}
 /* 
 
 Container
