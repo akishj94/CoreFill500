@@ -14,9 +14,12 @@
 
 <body class="m-0 overflow-x-hidden bg-white font-sans text-[clamp(1.03125rem,calc(1.03125rem+1.5*(100vw-600px)/840),1.125rem)] font-medium leading-[1.2] text-black antialiased">
 
-<header class="site-header fixed left-0 top-0 z-[20] w-full py-[clamp(0.875rem,calc(0.875rem+2*(100vw-375px)/1065),1rem)]">
+<header
+  data-header
+  class="site-header fixed left-0 top-[15px] z-[20] w-full"
+>
 
-  <div class="mx-auto w-full max-w-[calc(100%-30px)]">
+  <div class="mx-auto w-full max-w-[calc(100%-30px)] px-[15px] backdrop-blur-md bg-white/50 rounded-[50px]  py-[clamp(0.875rem,calc(0.875rem+2*(100vw-375px)/1065),7.5px)]">
 
     <div class="flex items-center justify-between gap-5">
 
@@ -33,79 +36,77 @@
 
       </div>
 
-
       <!-- Desktop Navigation -->
       <nav
         class="hidden items-center gap-8 lg:flex"
         aria-label="Main navigation"
       >
 
-        <a href="#case-studies" class="desktop-nav-link">Case Studies</a>
+        <a href="#features" class="desktop-nav-link">Features</a>
 
-        <a href="#downloads" class="desktop-nav-link">Downloads</a>
+        <a href="#specifications" class="desktop-nav-link">Specifications</a>
 
-        <a href="#recognitions" class="desktop-nav-link">Recognitions</a>
+        <a href="#documents" class="desktop-nav-link">Documents</a>
 
-        <a href="#services" class="desktop-nav-link">Services</a>
-
-        <a href="#about" class="desktop-nav-link">About</a>
-
+        <a href="#industries" class="desktop-nav-link">Industries</a>
 
         <!-- Desktop Contact Button -->
         <a
           href="#contact"
-          class="nav-cta group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-6 py-3 text-white"
+          class="nav-cta group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-6 py-3 text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out group"
         >
 
-          <span>Contact Us</span>
+          <span class="hover_wrap overflow-clip flex">
+              <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
+              Contact Us
+            </span>
+          </span>
 
         </a>
 
-      </nav>
-
-
-      <!-- Mobile FAB -->
-      <div class="mobile-nav-fab fixed bottom-6 left-1/2 z-[40] flex -translate-x-1/2 items-center gap-2 lg:hidden">
-
-        <!-- Menu / Close Toggle -->
-        <button
-          type="button"
-          class="mobile-menu-toggle relative flex h-[48px] min-w-[130px] items-center justify-center overflow-hidden rounded-full bg-[#AA1A2D] px-8 text-white"
-          aria-expanded="false"
-          aria-controls="mobile-navigation"
-          aria-label="Open navigation"
-        >
-
-          <span
-            class="mobile-toggle-fill absolute inset-0 -z-[1] origin-left scale-x-0 bg-black transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)]"
-            aria-hidden="true"
-          ></span>
-
-          <span class="mobile-toggle-text relative block h-[24px] w-full overflow-hidden">
-
-            <span class="menu-label absolute inset-0 flex items-center justify-center">
-              Menu
-            </span>
-
-            <span class="close-label absolute inset-0 flex items-center justify-center">
-              Close
-            </span>
-
-          </span>
-
-        </button>
-
-      </div>
+      </nav>      
 
     </div>
 
+  </div>  
+
+</header>
+<!-- Mobile FAB -->
+  <div class="mobile-nav-fab fixed bottom-6 left-1/2 z-[40] flex -translate-x-1/2 items-center gap-2 lg:hidden">
+
+      <!-- Menu / Close Toggle -->
+      <button
+        type="button"
+        class="mobile-menu-toggle relative flex h-[48px] min-w-[130px] items-center justify-center overflow-hidden rounded-full bg-[#AA1A2D] px-8 text-white"
+        aria-expanded="false"
+        aria-controls="mobile-navigation"
+        aria-label="Open navigation"
+      >
+
+        <span
+          class="mobile-toggle-fill absolute inset-0 -z-[1] origin-left scale-x-0 bg-black transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)]"
+          aria-hidden="true"
+        ></span>
+
+        <span class="mobile-toggle-text relative block h-[24px] w-full overflow-hidden">
+
+          <span class="menu-label absolute inset-0 flex items-center justify-center">
+            Menu
+          </span>
+
+          <span class="close-label absolute inset-0 flex items-center justify-center">
+            Close
+          </span>
+
+        </span>
+
+      </button>
+
   </div>
-
-
-  <!-- Mobile Navigation Overlay -->
+<!-- Mobile Navigation Overlay -->
   <div
     id="mobile-navigation"
-    class="mobile-navigation invisible fixed inset-0 z-[35] grid justify-center items-end px-4 py-4 opacity-0 lg:hidden"
+    class="mobile-navigation invisible fixed inset-0 z-[35] grid items-end px-4 py-4 opacity-0 lg:hidden"
     aria-hidden="true"
   >
 
@@ -115,7 +116,7 @@
 
     <!-- White Navigation Panel -->
     <div
-      class="mobile-navigation-panel relative w-full flex-col overflow-hidden rounded-[40px] bg-white px-[clamp(30px,6vw,54px)] pt-[clamp(30px,6vw,54px)] pb-[calc(clamp(30px,6vw,54px)*1.5)] min-w-[480px]"
+      class="mobile-navigation-panel relative w-full flex-col overflow-hidden rounded-[40px] bg-white px-[clamp(30px,6vw,54px)] pt-[clamp(30px,6vw,54px)] pb-[4.5rem] w-full max-w-[600px] mx-auto"
       role="dialog"
       aria-modal="true"
       aria-label="Main navigation"
@@ -125,25 +126,19 @@
       <nav class="mobile-navigation-links flex flex-1 flex-col items-start justify-center gap-[clamp(8px,1.5vh,18px)]">
         
 
-        <a href="#case-studies" class="mobile-nav-link">
-          Case Studies
+        <a href="#features" class="mobile-nav-link">
+          Features
         </a>
 
-        <a href="#downloads" class="mobile-nav-link">
-          Downloads
+        <a href="#specifications" class="mobile-nav-link">
+          Specifications
         </a>
 
-        <a href="#recognitions" class="mobile-nav-link">
-          Recognitions
-        </a>
+        <a href="#documents" class="mobile-nav-link">
+          Documents
+        </a>        
 
-        <a href="#services" class="mobile-nav-link">
-          Services
-        </a>
-
-        <a href="#about" class="mobile-nav-link">
-          About
-        </a>
+        <a href="#industries" class="mobile-nav-link">Industries</a>
 
       </nav>
 
@@ -176,9 +171,7 @@
     </div>
 
   </div>
-
-</header>
-
+  
 <main>
 
   <!-- Landing -->
@@ -194,18 +187,29 @@
       </div>
 
       <div class="fade-up-group mt-[2.875rem] flex flex-wrap justify-center gap-[0.9375rem]">
-        <a href="" class="fade-up-item inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white">
+        <!-- <a href="" class="fade-up-item inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out">
           Get Product Installed
-        </a>
-        <a href="" class="fade-up-item inline-flex items-center justify-center rounded-[0.625rem] bg-[#9B9B9B] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white">
-          Product Specifications
+        </a> -->
+        <a href="" class="fade-up-item group inline-flex items-center justify-center overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white transition-colors duration-300 ease-in-out hover:bg-[#8F1626]">
+            <span class="hover_wrap overflow-clip flex">
+                <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
+                Get Product Installed
+              </span>
+            </span>            
+          </a>
+        <a href="" class="fade-up-item group inline-flex items-center justify-center rounded-[0.625rem] bg-[#9B9B9B] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white hover:bg-[#808080] transition-all duration-300 ease-in-out">
+          <span class="hover_wrap overflow-clip flex">
+              <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
+              Product Specifications
+            </span>
+          </span>          
         </a>
       </div>
     </div>
   </section>
 
   <!-- Image sequence -->
-  <section id="product-sequence" class="relative isolate min-h-[200vh] max-md:h-[100dvh] max-md:min-h-0 max-md:overflow-hidden">
+  <section id="product-sequence" class="relative isolate min-h-[200vh] max-md:h-[100lvh] max-md:min-h-0 max-md:overflow-hidden">
 
     <div class="sticky top-0 h-[100vh] h-[100dvh] w-full overflow-hidden">
 
@@ -309,7 +313,7 @@
   </section>
 
   <!-- Interactive media -->
-  <section>
+  <section id="features">
     <div class="grid min-h-screen grid-cols-1 lg:grid-cols-2">
       <div class="relative flex items-center justify-center overflow-hidden">
         <span class="media__overlay absolute bottom-[30px] z-[2] mx-auto grid max-w-[calc(100%-30px)] rounded-[0.625rem] bg-[#970721] p-[10px] text-white opacity-0" data-target="1">Flows around conduit, wire, and debris</span>
@@ -362,7 +366,7 @@
   </section>
 
   <!-- AIA specifications -->
-  <section class="aia_spec py-[clamp(4rem,8vw,8rem)] bg-[#EBEBEB]">
+  <section class="aia_spec py-[clamp(4rem,8vw,8rem)] bg-[#EBEBEB]" id="specifications">
     <div class="mx-auto w-full max-w-[var(--container-mobile)] md:max-w-[var(--container-tablet)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px]">
       <div class="grid gap-6 md:grid-cols-[1fr_1.25fr] md:gap-x-[clamp(6.25rem,calc(6.25rem+107*(100vw-375px)/1065),12.9375rem)]">
         <h2 class="mask-up text-[clamp(1.875rem,calc(1.875rem+20*(100vw-768px)/600),3.125rem)]">Specified because it passes every test.</h2>
@@ -451,19 +455,32 @@
     <div class="fade-up-group mx-auto mt-10 w-full max-w-[calc(100%-30px)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px]">
       <div class="flex flex-wrap items-center justify-between gap-6">
         <div class="flex flex-wrap gap-4">
-          <a href="" class="fade-up-item inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-6 py-4 text-white">View full technical data</a>
-          <a href="" class="fade-up-item inline-flex items-center justify-center rounded-[0.625rem] bg-[#9B9B9B] px-6 py-4 text-white">Download AIA Master Spec</a>
+          <a href="" class="fade-up-item inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-6 py-4 text-white  hover:bg-[#8F1626] transition-all duration-300 ease-in-out group">
+            <span class="hover_wrap overflow-clip flex">
+              <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
+              View full technical data
+            </span>
+          </span>
+            </a>
+          <a href="" class="fade-up-item inline-flex items-center justify-center rounded-[0.625rem] bg-[#9B9B9B] px-6 py-4 text-white hover:bg-[#808080] transition-all duration-300 ease-in-out group">
+             <span class="hover_wrap overflow-clip flex">
+              <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
+                Download AIA Master Spec
+            </span>
+          </span>
+          
+          </a>
         </div>
 
         <div class="swiper-controls_wrapper fade-up-item flex gap-2">
-          <button class="swiper-controls swiper-prev flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white">
+          <button class="swiper-controls swiper-prev flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out">
             <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20" class="rotate-180">
               <g fill="currentColor">
                 <circle cx="26" cy="10" r="1"/><circle cx="21" cy="10" r="1"/><circle cx="21" cy="5" r="1"/><circle cx="16" cy="1" r="1"/><circle cx="16" cy="19" r="1"/><circle cx="21" cy="15" r="1"/><circle cx="16" cy="10" r="1"/><circle cx="11" cy="10" r="1"/><circle cx="6" cy="10" r="1"/><circle cx="1" cy="10" r="1"/>
               </g>
             </svg>
           </button>
-          <button class="swiper-controls swiper-next flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white">
+          <button class="swiper-controls swiper-next flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out">
             <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
               <g fill="currentColor">
                 <circle cx="26" cy="10" r="1"/><circle cx="21" cy="10" r="1"/><circle cx="21" cy="5" r="1"/><circle cx="16" cy="1" r="1"/><circle cx="16" cy="19" r="1"/><circle cx="21" cy="15" r="1"/><circle cx="16" cy="10" r="1"/><circle cx="11" cy="10" r="1"/><circle cx="6" cy="10" r="1"/><circle cx="1" cy="10" r="1"/>
@@ -476,7 +493,7 @@
   </section>
 
   <!-- Downloads -->
-  <section class="pt-[clamp(3.125rem,calc(3.125rem+20*(100vw-375px)/1065),4.375rem)] pb-[clamp(4.375rem,calc(4.375rem+20*(100vw-375px)/1065),5.625rem)]" id="downloads">
+  <section class="pt-[clamp(3.125rem,calc(3.125rem+20*(100vw-375px)/1065),4.375rem)] pb-[clamp(4.375rem,calc(4.375rem+20*(100vw-375px)/1065),5.625rem)]" id="documents">
     <div class="mx-auto w-full max-w-[var(--container-mobile)] md:max-w-[var(--container-tablet)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px]">
       <div class="grid gap-6">
         <h2 class="mask-up text-[clamp(1.875rem,1.875rem+20*(100vw-768px)/600,3.125rem)]">Everything you need to write it in.</h2>
@@ -484,14 +501,14 @@
         <p class="md:max-w-[80%] mask-up text-[clamp(1.375rem,calc(1.375rem+8*(100vw-768px)/600),1.875rem)] font-normal">Core-Fill 500 has been in commercial specifications for over 40 years. The documents below are formatted for direct inclusion in your project submittals and CSI-format specs.</p>
       </div>
 
-      <div class="dwnld_table fade-up-group mt-16 grid">
+      <!-- <div class="dwnld_table fade-up-group mt-16 grid">
       
       <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
         <div class="flex flex-wrap items-center gap-6">
-          <div class="pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">(01)</div>
-          <div class="text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">AIA Master Specification (CSI format, long form)</div>
+          <div class="pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] shrink-0">(01)</div>
+          <div class="text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)] min-w-0 flex-1">AIA Master Specification (CSI format, long form)</div>
         </div>
-        <div class="flex items-center gap-6">
+        <div class="flex items-center gap-6 shrink-0">
           <div class="uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">.doc</div>
           <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
             <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
@@ -616,7 +633,195 @@
         </div>
       </a>
 
+      </div> -->
+
+      
+<div class="dwnld_table fade-up-group mt-16 grid">
+
+  <!-- Row 01 -->
+  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+        (01)
       </div>
+      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+        AIA Master Specification (CSI format, long form)
+      </div>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-6">
+      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+        .doc
+      </div>
+      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+          <g fill="currentColor">
+            <circle cx="26" cy="10" r="1"/>
+            <circle cx="21" cy="10" r="1"/>
+            <circle cx="21" cy="5" r="1"/>
+            <circle cx="16" cy="1" r="1"/>
+            <circle cx="16" cy="19" r="1"/>
+            <circle cx="21" cy="15" r="1"/>
+            <circle cx="16" cy="10" r="1"/>
+            <circle cx="11" cy="10" r="1"/>
+            <circle cx="6" cy="10" r="1"/>
+            <circle cx="1" cy="10" r="1"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </a>
+
+  <!-- Row 02 -->
+  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+        (02)
+      </div>
+      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+        Technical Data Sheet - Commercial
+      </div>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-6">
+      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+        .pdf
+      </div>
+      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+          <g fill="currentColor">
+            <circle cx="26" cy="10" r="1"/>
+            <circle cx="21" cy="10" r="1"/>
+            <circle cx="21" cy="5" r="1"/>
+            <circle cx="16" cy="1" r="1"/>
+            <circle cx="16" cy="19" r="1"/>
+            <circle cx="21" cy="15" r="1"/>
+            <circle cx="16" cy="10" r="1"/>
+            <circle cx="11" cy="10" r="1"/>
+            <circle cx="6" cy="10" r="1"/>
+            <circle cx="1" cy="10" r="1"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </a>
+
+  <!-- Row 03 -->
+  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+        (03)
+      </div>
+      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+        Technical Data Sheet - Residential
+      </div>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-6">
+      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+        .pdf
+      </div>
+      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+          <g fill="currentColor">
+            <circle cx="26" cy="10" r="1"/>
+            <circle cx="21" cy="10" r="1"/>
+            <circle cx="21" cy="5" r="1"/>
+            <circle cx="16" cy="1" r="1"/>
+            <circle cx="16" cy="19" r="1"/>
+            <circle cx="21" cy="15" r="1"/>
+            <circle cx="16" cy="10" r="1"/>
+            <circle cx="11" cy="10" r="1"/>
+            <circle cx="6" cy="10" r="1"/>
+            <circle cx="1" cy="10" r="1"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </a>
+
+  <!-- Row 04 -->
+  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+        (04)
+      </div>
+      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+        Product Brochure
+      </div>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-6">
+      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+        .pdf
+      </div>
+      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+          <g fill="currentColor">
+            <circle cx="26" cy="10" r="1"/>
+            <circle cx="21" cy="10" r="1"/>
+            <circle cx="21" cy="5" r="1"/>
+            <circle cx="16" cy="1" r="1"/>
+            <circle cx="16" cy="19" r="1"/>
+            <circle cx="21" cy="15" r="1"/>
+            <circle cx="16" cy="10" r="1"/>
+            <circle cx="11" cy="10" r="1"/>
+            <circle cx="6" cy="10" r="1"/>
+            <circle cx="1" cy="10" r="1"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </a>
+
+  <!-- Row 05 -->
+  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+
+    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+        (05)
+      </div>
+      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+        Material Safety Data Sheet (MSDS)
+      </div>
+    </div>
+
+    <div class="flex shrink-0 items-center gap-6">
+      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+        .pdf
+      </div>
+      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+          <g fill="currentColor">
+            <circle cx="26" cy="10" r="1"/>
+            <circle cx="21" cy="10" r="1"/>
+            <circle cx="21" cy="5" r="1"/>
+            <circle cx="16" cy="1" r="1"/>
+            <circle cx="16" cy="19" r="1"/>
+            <circle cx="21" cy="15" r="1"/>
+            <circle cx="16" cy="10" r="1"/>
+            <circle cx="11" cy="10" r="1"/>
+            <circle cx="6" cy="10" r="1"/>
+            <circle cx="1" cy="10" r="1"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </a>
+
+</div>
+
+
+      
 
       <div class="complaince_code mt-20 text-center">
         <h6 class="fade-in mb-[clamp(1.5rem,calc(1.5rem+12*(100vw-375px)/1065),2.25rem)] text-[#830018] text-[clamp(1rem,1rem+6*(100vw-768px)/600,1.375rem)]">CODES &amp; STANDARDS COMPLIANCE</h6>
@@ -696,7 +901,7 @@
         </div>
 
         <div class="swiper-controls_wrapper absolute bottom-[30px] left-[30px] z-[1] flex gap-[6px] md:bottom-[clamp(3.875rem,calc(3.875rem+60*(100vw-375px)/1065),7.625rem)] md:left-auto md:right-[clamp(1.875rem,calc(1.875rem+20*(100vw-375px)/1065),3.125rem)]">
-          <button class="swiper-controls swiper-prev flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white rotate-180">
+          <button class="swiper-controls swiper-prev flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white rotate-180 hover:bg-[#8F1626] transition-all duration-300 ease-in-out">
             <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
                   <g fill="currentColor">
                     <circle cx="26" cy="10" r="1"></circle>
@@ -712,7 +917,7 @@
                   </g>
                 </svg></span>
           </button>
-          <button class="swiper-controls swiper-next flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white">
+          <button class="swiper-controls swiper-next flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out">
             <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
                   <g fill="currentColor">
                     <circle cx="26" cy="10" r="1"></circle>
@@ -734,7 +939,7 @@
   </section>
 
   <!-- Wall systems -->
-  <section class="wall_systems py-[clamp(4rem,8vw,8rem)] bg-[#570010]">
+  <section id="industries" class="wall_systems py-[clamp(4rem,8vw,8rem)] bg-[#570010]">
     <div class="mx-auto w-full max-w-[var(--container-mobile)] md:max-w-[var(--container-tablet)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px]">
       <div class="bordered_separator mb-8" data-border="primary"></div>
       <div class="content-block grid gap-8 md:grid-cols-[4fr_3.2fr] justify-between">
@@ -822,7 +1027,13 @@
     <div class="mx-auto w-full max-w-[var(--container-mobile)] md:max-w-[var(--container-tablet)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px]">
       <h2 class="text-[clamp(1.875rem,1.875rem+20*(100vw-768px)/600,3.125rem)]">Know more about the product</h2>
       <p class="mx-auto max-w-[37.9375rem] mt-[clamp(1.5rem,1.5rem+15*(100vw-375px)/1065,2.4375rem)] text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)] mb-[clamp(2rem,2rem+19*(100vw-375px)/1065,3.1875rem)] text-[#414141]">Enter your project zip code to locate a factory-certified Core-Fill 500 contractor in your area.</p>
-      <a href="" class="inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-6 py-4 text-white">Contact Now</a>
+      <a href="" class="inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-6 py-4 text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out group">
+        <span class="hover_wrap overflow-clip flex">
+              <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
+             Contact Now
+            </span>
+        </span>
+      </a>
     </div>
   </section>
 
@@ -842,8 +1053,8 @@
         <div class="flex flex-col gap-3">
           <div class="text-[clamp(1.25rem,calc(1.25rem+4*(100vw-375px)/1065),1.5rem)] text-[#830018]">Contact</div>
           <ul class="grid list-none gap-3 p-0">
-            <li><a href="mailto:info@corefill500.com">info@corefill500.com</a></li>
-            <li><a href="tel:+16759875564">+1 675 987 5564</a></li>
+            <li><a href="mailto:info@corefill500.com" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">info@corefill500.com</a></li>
+            <li><a href="tel:+16759875564" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">+1 675 987 5564</a></li>
             <li>North Carolina, United States</li>
           </ul>
         </div>
@@ -851,17 +1062,17 @@
         <div class="flex flex-col gap-3">
           <div class="text-[clamp(1.25rem,calc(1.25rem+4*(100vw-375px)/1065),1.5rem)] text-[#830018]">Downloads</div>
           <ul class="grid list-none gap-3 p-0">
-            <li><a href="#">AIA Master Specification (CSI format, long form)</a></li>
-            <li><a href="#">Technical Data Sheet - Commercial</a></li>
-            <li><a href="#">Technical Data Sheet - Residential</a></li>
-            <li><a href="#">Product Brochure</a></li>
-            <li><a href="#">Material Safety Data Sheet (MSDS)</a></li>
+            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">AIA Master Specification (CSI format, long form)</a></li>
+            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Technical Data Sheet - Commercial</a></li>
+            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Technical Data Sheet - Residential</a></li>
+            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Product Brochure</a></li>
+            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Material Safety Data Sheet (MSDS)</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer_cta">
-        <a href="" class="inline-flex items-center justify-center rounded-[0.625rem] px-6 py-4 text-[#AA1A2D] outline outline-1 outline-[#AA1A2D] transition-colors hover:bg-[#AA1A2D] hover:text-white">Become an Installer</a>
+        <a href="" class="inline-flex items-center justify-center rounded-[0.625rem] px-6 py-4 text-[#AA1A2D] outline outline-1 outline-[#AA1A2D] transition-colors duration-300 ease-in-out hover:bg-[#AA1A2D] hover:text-white">Become an Installer</a>
       </div>
     </div>
 
@@ -874,9 +1085,9 @@
 
         <div class="footerLegalMenu">
           <ul class="flex list-none flex-col gap-y-[10px] p-0 min-[480px]:flex-row min-[480px]:gap-x-[clamp(20px,2.9166666667vw,3.5rem)]">
-            <li><a href="#">Privacy Policy</a></li>
-            <li><a href="#">General Information</a></li>
-            <li><a href="#">Cookie Policy</a></li>
+            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Privacy Policy</a></li>
+            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">General Information</a></li>
+            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Cookie Policy</a></li>
           </ul>
         </div>
       </div>

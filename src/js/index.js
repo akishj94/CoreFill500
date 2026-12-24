@@ -3,6 +3,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { setInitialStates, initScrollAnimations } from './animations';
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 import Swiper from 'swiper';
 import { EffectFade, Autoplay, Navigation } from 'swiper/modules';
@@ -954,15 +955,60 @@ function initNavigation() {
 
 }
 
+function initHeader() {
+  const header = document.querySelector('[data-header]');
+  if (!header) return;
 
+  const move = gsap.quickTo(header, 'yPercent', {
+    duration: 0.4,
+    ease: 'power3.out',
+  });
+
+  let lastY = 0;
+  let visible = true;
+
+  function update(y) {
+
+    if (y <= 0) {
+      visible = true;
+      move(0);
+
+    } else if (Math.abs(y - lastY) > 4) {
+      visible = y < lastY;
+      move(visible ? 0 : -130);
+    }
+
+    header.toggleAttribute('data-scrolled', visible && y > 8);
+
+    lastY = y;
+  }
+
+  const lenis = window.lenis;
+
+  if (lenis) {
+    lenis.on('scroll', ({ scroll }) => update(scroll));
+  } else {
+    window.addEventListener(
+      'scroll',
+      () => update(window.scrollY),
+      { passive: true }
+    );
+  }
+}
 setInitialStates();
-document.addEventListener('DOMContentLoaded', ()=>{
-    initLenis();
+document.addEventListener('DOMContentLoaded', () => {
+    const lenis = initLenis();
+
+    window.lenis = lenis;
+
+    initHeader();
     initNavigation();
+
     swiperSliders();
     initScrollAnimations();
     initImageSequence();
     interactiveMedia();
     coreSwiper_custom();
+
     window.addEventListener('load', () => ScrollTrigger.refresh());
 });

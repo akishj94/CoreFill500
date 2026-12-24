@@ -12869,6 +12869,7 @@
       init_swiper();
       init_modules();
       gsapWithCSS.registerPlugin(ScrollTrigger2);
+      ScrollTrigger2.config({ ignoreMobileResize: true });
       function initLenis() {
         const lenis = new Lenis({
           duration: 1.2,
@@ -13465,9 +13466,42 @@
           lenis?.start?.();
         });
       }
+      function initHeader() {
+        const header = document.querySelector("[data-header]");
+        if (!header) return;
+        const move = gsapWithCSS.quickTo(header, "yPercent", {
+          duration: 0.4,
+          ease: "power3.out"
+        });
+        let lastY = 0;
+        let visible = true;
+        function update2(y) {
+          if (y <= 0) {
+            visible = true;
+            move(0);
+          } else if (Math.abs(y - lastY) > 4) {
+            visible = y < lastY;
+            move(visible ? 0 : -130);
+          }
+          header.toggleAttribute("data-scrolled", visible && y > 8);
+          lastY = y;
+        }
+        const lenis = window.lenis;
+        if (lenis) {
+          lenis.on("scroll", ({ scroll }) => update2(scroll));
+        } else {
+          window.addEventListener(
+            "scroll",
+            () => update2(window.scrollY),
+            { passive: true }
+          );
+        }
+      }
       setInitialStates();
       document.addEventListener("DOMContentLoaded", () => {
-        initLenis();
+        const lenis = initLenis();
+        window.lenis = lenis;
+        initHeader();
         initNavigation();
         swiperSliders();
         initScrollAnimations();
