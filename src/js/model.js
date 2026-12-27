@@ -43,7 +43,7 @@ export function interactiveModel(options = {}) {
   const {
     canvasSelector = '#interactive-model',
     sectionSelector = '.interactive_media_sec',
-    modelUrl = '/assets/models/foam_wall_interactive.glb',
+    modelUrl = './assets/models/foam_wall_interactive.glb',
 
     freeFormView = false,
 
