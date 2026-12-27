@@ -1,14 +1,16 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
+import { interactiveModel } from './model.js';
+
 import { setInitialStates, initScrollAnimations } from './animations';
 gsap.registerPlugin(ScrollTrigger);
-ScrollTrigger.config({ ignoreMobileResize: true })
+// ScrollTrigger.config({ ignoreMobileResize: true })
 
 import Swiper from 'swiper';
 import { EffectFade, Autoplay, Navigation } from 'swiper/modules';
 // import Swiper and modules styles
-
+const wallViewer = interactiveModel();
 function initLenis(){
     const lenis = new Lenis({
     duration: 1.2,
@@ -70,51 +72,6 @@ const ScrollLock = ( function () {
 
     return { registerLenis, lock, unlock };
 } )();
-
-
-function hoverFollower() {
-    const table = document.querySelector(".dwnld_table");
-    if (!table) return;
-
-    const bg = table.querySelector(".highlighter");
-    const rows = table.querySelectorAll(".table_row");
-
-    let activeRow = null;
-
-    const syncPosition = (row, animate = false) => {
-        const vars = {
-            top: row.offsetTop,
-            height: row.offsetHeight,
-            overwrite: "auto"
-        };
-        animate
-            ? gsap.to(bg, { ...vars, duration: 0.5, ease: "expo.out" })
-            : gsap.set(bg, vars);
-    };
-
-    gsap.set(bg, { top: 0, height: rows[0]?.offsetHeight || 0, opacity: 0 });
-
-    rows.forEach((row) => {
-        row.addEventListener("pointerenter", () => {
-            activeRow = row;
-            syncPosition(row, true);
-            gsap.to(bg, { opacity: 1, duration: 0.5, ease: "expo.out", overwrite: "auto" });
-        });
-    });
-
-    table.addEventListener("pointerleave", () => {
-        activeRow = null;
-        gsap.to(bg, { opacity: 0, duration: 0.1, overwrite: "auto", ease: 'none' });
-    });
-
-    ScrollTrigger.addEventListener("refresh", () => {
-        if (activeRow) {
-            syncPosition(activeRow);
-        } else {
-            gsap.set(bg, { height: rows[0]?.offsetHeight || 0 });
-        }
-    });
-}
 
 function swiperSliders(){
     const swiper = new Swiper('.aia_spec .swiper', {
@@ -353,36 +310,41 @@ function initImageSequence() {
     const canvas = section?.querySelector("#image-sequence");
     if (!canvas) return;
 
-    const context = canvas.getContext("2d");
+        const context = canvas.getContext("2d");
     const frameCount = 192;
     const playhead = { frame: 0 };
+    let drawn = -1; // last frame drawn
 
     // Cover-fit, equivalent to object-fit: cover
     const render = () => {
-        const img = images[Math.round(playhead.frame)];
-        if (!img?.complete || !img.naturalWidth) return;
+        const index = Math.round(playhead.frame);
+        if (index === drawn) return;
+
+        const img = images[index];
+        if (!img?.complete || !img.naturalWidth) return; // retried on the next tick until the frame loads
 
         const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight);
         const width = img.naturalWidth * scale;
         const height = img.naturalHeight * scale;
 
         context.drawImage(img, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+        drawn = index;
     };
 
     const images = Array.from({ length: frameCount }, (_, i) => {
         const img = new Image();
-        img.onload = () => {
-            if (i === Math.round(playhead.frame)) render();
-        };
         img.src = `assets/sequence/frame_${String(i + 1).padStart(4, "0")}.jpg`;
         return img;
     });
+
+    // Draw from state on every tick, independent of ScrollTrigger callbacks
+    gsap.ticker.add(render);
 
     new ResizeObserver(() => {
         const ratio = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = Math.round(canvas.clientWidth * ratio);
         canvas.height = Math.round(canvas.clientHeight * ratio);
-        render();
+        drawn = -1; // resizing clears the canvas, so force a redraw
     }).observe(canvas);
 
     const track = section.querySelector(".sequence-track");
@@ -393,7 +355,7 @@ function initImageSequence() {
     // Frames, then reveal. Both are scrubbed, so scrolling up reverses them in order.
     const buildTimeline = (scrollTrigger) =>
         gsap.timeline({ scrollTrigger: { trigger: section, start: "top top", scrub: true, ...scrollTrigger } })
-            .to(playhead, { frame: frameCount - 1, duration: 1, ease: "none", onUpdate: render })
+            .to(playhead, { frame: frameCount - 1, duration: 1, ease: "none" })
             .fromTo(overlay, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, ease: "none" })
             .fromTo(title,
                 { autoAlpha: 0, scale: 1.2, transformOrigin: "left center" },
@@ -1007,8 +969,8 @@ document.addEventListener('DOMContentLoaded', () => {
     swiperSliders();
     initScrollAnimations();
     initImageSequence();
-    interactiveMedia();
-    coreSwiper_custom();
+    wallViewer.setFreeFormView(false);
 
+    coreSwiper_custom();
     window.addEventListener('load', () => ScrollTrigger.refresh());
 });

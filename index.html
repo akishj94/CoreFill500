@@ -16,10 +16,10 @@
 
 <header
   data-header
-  class="site-header fixed left-0 top-[15px] z-[20] w-full"
+  class="site-header fixed left-0 sm:top-[15px] z-[20] w-full"
 >
 
-  <div class="mx-auto w-full max-w-[calc(100%-30px)] px-[15px] backdrop-blur-md bg-white/50 rounded-[50px]  py-[clamp(0.875rem,calc(0.875rem+2*(100vw-375px)/1065),7.5px)]">
+  <div class="mx-auto w-full sm:max-w-[calc(100%-30px)] px-[15px] backdrop-blur-md bg-white/50 sm:rounded-[50px]  py-[clamp(0.875rem,calc(0.875rem+2*(100vw-375px)/1065),7.5px)]">
 
     <div class="flex items-center justify-between gap-5">
 
@@ -313,28 +313,36 @@
   </section>
 
   <!-- Interactive media -->
-  <section id="features">
+  <section id="features" class="interactive_media_sec">
     <div class="grid min-h-screen grid-cols-1 lg:grid-cols-2">
       <div class="relative flex items-center justify-center overflow-hidden">
-        <span class="media__overlay absolute bottom-[30px] z-[2] mx-auto grid max-w-[calc(100%-30px)] rounded-[0.625rem] bg-[#970721] p-[10px] text-white opacity-0" data-target="1">Flows around conduit, wire, and debris</span>
-        <span class="media__overlay absolute bottom-[30px] z-[2] mx-auto grid max-w-[calc(100%-30px)] rounded-[0.625rem] bg-[#970721] p-[10px] text-white opacity-0" data-target="2">Sets in 10 to 60 seconds. Zero expansion pressure</span>
-        <span class="media__overlay absolute bottom-[30px] z-[2] mx-auto grid max-w-[calc(100%-30px)] rounded-[0.625rem] bg-[#970721] p-[10px] text-white opacity-0" data-target="3">Millions of sealed air pockets. That's where the R-value lives.</span>
+        <div class="media_block relative h-full h-[min(78vh,760px)] min-h-[420px] w-full overflow-hidden">
+  <canvas
+    id="interactive-model"
+    class="absolute inset-0 z-0 block h-full w-full"
+  ></canvas>
 
-        <img src="assets/images/interactive_media.png" alt="" class="interactive-image block h-auto w-full max-w-full origin-top-left">
-        <svg class="interactive-overlay absolute inset-0 h-full w-full" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMid meet">
-          <g class="hotspot cursor-pointer fill-[#970721]" data-index="0" transform="translate(450 100)">
-            <circle class="pulse" r="33" opacity=".35"></circle>
-            <circle class="dot" r="11"></circle>
-          </g>
-          <g class="hotspot cursor-pointer fill-[#970721]" data-index="1" transform="translate(750 275)">
-            <circle class="pulse" r="33" opacity=".35"></circle>
-            <circle class="dot" r="11"></circle>
-          </g>
-          <g class="hotspot cursor-pointer fill-[#970721]" data-index="2" transform="translate(710 560)">
-            <circle class="pulse" r="33" opacity=".35"></circle>
-            <circle class="dot" r="11"></circle>
-          </g>
-        </svg>
+  <span
+    class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 hidden -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-white"
+    data-target="1"
+  >
+    Flows around conduit, wire, and debris
+  </span>
+
+  <span
+    class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 hidden -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-white"
+    data-target="2"
+  >
+    Sets in 10 to 60 seconds. Zero expansion pressure
+  </span>
+
+  <span
+    class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 hidden -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-white"
+    data-target="3"
+  >
+    Millions of sealed air pockets. That's where the R-value lives.
+  </span>
+</div>
       </div>
 
       <div class="bg-[#EBEBEB] py-[clamp(3.375rem,calc(3.375rem+28*(100vw-375px)/1065),5.125rem)] pt-[clamp(4.5rem,calc(4.5rem+30*(100vw-375px)/1065),6.375rem)]">
@@ -499,143 +507,7 @@
         <h2 class="mask-up text-[clamp(1.875rem,1.875rem+20*(100vw-768px)/600,3.125rem)]">Everything you need to write it in.</h2>
         <div class="bordered_separator" data-border="primary"></div>
         <p class="md:max-w-[80%] mask-up text-[clamp(1.375rem,calc(1.375rem+8*(100vw-768px)/600),1.875rem)] font-normal">Core-Fill 500 has been in commercial specifications for over 40 years. The documents below are formatted for direct inclusion in your project submittals and CSI-format specs.</p>
-      </div>
-
-      <!-- <div class="dwnld_table fade-up-group mt-16 grid">
-      
-      <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
-        <div class="flex flex-wrap items-center gap-6">
-          <div class="pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] shrink-0">(01)</div>
-          <div class="text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)] min-w-0 flex-1">AIA Master Specification (CSI format, long form)</div>
-        </div>
-        <div class="flex items-center gap-6 shrink-0">
-          <div class="uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">.doc</div>
-          <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-              <g fill="currentColor">
-                <circle cx="26" cy="10" r="1"></circle>
-                <circle cx="21" cy="10" r="1"></circle>
-                <circle cx="21" cy="5" r="1"></circle>
-                <circle cx="16" cy="1" r="1"></circle>
-                <circle cx="16" cy="19" r="1"></circle>
-                <circle cx="21" cy="15" r="1"></circle>
-                <circle cx="16" cy="10" r="1"></circle>
-                <circle cx="11" cy="10" r="1"></circle>
-                <circle cx="6" cy="10" r="1"></circle>
-                <circle cx="1" cy="10" r="1"></circle>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </a>
-
-      <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
-        <div class="flex flex-wrap items-center gap-6">
-          <div class="pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">(02)</div>
-          <div class="text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">Technical Data Sheet - Commercial</div>
-        </div>
-        <div class="flex items-center gap-6">
-          <div class="uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">.pdf</div>
-          <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-              <g fill="currentColor">
-                <circle cx="26" cy="10" r="1"></circle>
-                <circle cx="21" cy="10" r="1"></circle>
-                <circle cx="21" cy="5" r="1"></circle>
-                <circle cx="16" cy="1" r="1"></circle>
-                <circle cx="16" cy="19" r="1"></circle>
-                <circle cx="21" cy="15" r="1"></circle>
-                <circle cx="16" cy="10" r="1"></circle>
-                <circle cx="11" cy="10" r="1"></circle>
-                <circle cx="6" cy="10" r="1"></circle>
-                <circle cx="1" cy="10" r="1"></circle>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </a>
-
-      <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
-        <div class="flex flex-wrap items-center gap-6">
-          <div class="pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">(03)</div>
-          <div class="text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">Technical Data Sheet - Residential</div>
-        </div>
-        <div class="flex items-center gap-6">
-          <div class="uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">.pdf</div>
-          <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-              <g fill="currentColor">
-                <circle cx="26" cy="10" r="1"></circle>
-                <circle cx="21" cy="10" r="1"></circle>
-                <circle cx="21" cy="5" r="1"></circle>
-                <circle cx="16" cy="1" r="1"></circle>
-                <circle cx="16" cy="19" r="1"></circle>
-                <circle cx="21" cy="15" r="1"></circle>
-                <circle cx="16" cy="10" r="1"></circle>
-                <circle cx="11" cy="10" r="1"></circle>
-                <circle cx="6" cy="10" r="1"></circle>
-                <circle cx="1" cy="10" r="1"></circle>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </a>
-
-      <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
-        <div class="flex flex-wrap items-center gap-6">
-          <div class="pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">(04)</div>
-          <div class="text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">Product Brochure</div>
-        </div>
-        <div class="flex items-center gap-6">
-          <div class="uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">.pdf</div>
-          <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-              <g fill="currentColor">
-                <circle cx="26" cy="10" r="1"></circle>
-                <circle cx="21" cy="10" r="1"></circle>
-                <circle cx="21" cy="5" r="1"></circle>
-                <circle cx="16" cy="1" r="1"></circle>
-                <circle cx="16" cy="19" r="1"></circle>
-                <circle cx="21" cy="15" r="1"></circle>
-                <circle cx="16" cy="10" r="1"></circle>
-                <circle cx="11" cy="10" r="1"></circle>
-                <circle cx="6" cy="10" r="1"></circle>
-                <circle cx="1" cy="10" r="1"></circle>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </a>
-
-      <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
-        <div class="flex flex-wrap items-center gap-6">
-          <div class="pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">(05)</div>
-          <div class="text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">Material Safety Data Sheet (MSDS)</div>
-        </div>
-        <div class="flex items-center gap-6">
-          <div class="uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">.pdf</div>
-          <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-            <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-              <g fill="currentColor">
-                <circle cx="26" cy="10" r="1"></circle>
-                <circle cx="21" cy="10" r="1"></circle>
-                <circle cx="21" cy="5" r="1"></circle>
-                <circle cx="16" cy="1" r="1"></circle>
-                <circle cx="16" cy="19" r="1"></circle>
-                <circle cx="21" cy="15" r="1"></circle>
-                <circle cx="16" cy="10" r="1"></circle>
-                <circle cx="11" cy="10" r="1"></circle>
-                <circle cx="6" cy="10" r="1"></circle>
-                <circle cx="1" cy="10" r="1"></circle>
-              </g>
-            </svg>
-          </div>
-        </div>
-      </a>
-
-      </div> -->
-
-      
+      </div>      
 <div class="dwnld_table fade-up-group mt-16 grid">
 
   <!-- Row 01 -->
