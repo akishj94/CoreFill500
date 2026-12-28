@@ -52,9 +52,10 @@
 
         <!-- Desktop Contact Button -->
         <a
-          href="#contact"
-          class="nav-cta group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-6 py-3 text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out group"
-        >
+  href="#contact"
+  data-modal="contact"
+  class="nav-cta group relative isolate inline-flex items-center gap-2 overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-6 py-3 text-white transition-all duration-300 ease-in-out hover:bg-[#8F1626]"
+>
 
           <span class="hover_wrap overflow-clip flex">
               <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
@@ -72,37 +73,42 @@
 
 </header>
 <!-- Mobile FAB -->
-  <div class="mobile-nav-fab fixed bottom-6 left-1/2 z-[40] flex -translate-x-1/2 items-center gap-2 lg:hidden">
+  <div class="mobile-nav-fab fixed bottom-6 left-1/2 z-[40] bg-[#EFEFEF] rounded-full p-1 flex -translate-x-1/2 items-center gap-1 lg:hidden">
 
-      <!-- Menu / Close Toggle -->
-      <button
-        type="button"
-        class="mobile-menu-toggle relative flex h-[48px] min-w-[130px] items-center justify-center overflow-hidden rounded-full bg-[#AA1A2D] px-8 text-white"
-        aria-expanded="false"
-        aria-controls="mobile-navigation"
-        aria-label="Open navigation"
-      >
+  <!-- Menu / Close Toggle -->
+  <button
+    type="button"
+    class="mobile-menu-toggle relative flex h-[44px] min-w-[110px] items-center justify-center overflow-hidden rounded-full bg-[#AA1A2D] px-4 text-white transition-all duration-300 ease-in-out hover:bg-[#8F1626] shrink-0 text-sm"
+    aria-expanded="false"
+    aria-controls="mobile-navigation"
+    aria-label="Open navigation"
+  >
+    <span
+      class="mobile-toggle-fill absolute inset-0 -z-[1] origin-left scale-x-0 bg-black transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)]"
+      aria-hidden="true"
+    ></span>
 
-        <span
-          class="mobile-toggle-fill absolute inset-0 -z-[1] origin-left scale-x-0 bg-black transition-transform duration-500 ease-[cubic-bezier(.76,0,.24,1)]"
-          aria-hidden="true"
-        ></span>
+    <span class="mobile-toggle-text relative block h-[24px] w-full overflow-hidden">
+      <span class="menu-label absolute inset-0 flex items-center justify-center">
+        Menu
+      </span>
 
-        <span class="mobile-toggle-text relative block h-[24px] w-full overflow-hidden">
+      <span class="close-label absolute inset-0 flex items-center justify-center">
+        Close
+      </span>
+    </span>
+  </button>
 
-          <span class="menu-label absolute inset-0 flex items-center justify-center">
-            Menu
-          </span>
+  <!-- Contact Us Button -->
+  <button
+    type="button"
+    class="contact-modal-trigger flex h-[44px] min-w-[110px] items-center justify-center rounded-full bg-[#FFF] px-4 transition-all duration-300 ease-in-out hover:bg-[#FAFAFA] shrink-0 text-sm"
+    data-modal="contact"
+  >
+    Contact Us
+  </button>
 
-          <span class="close-label absolute inset-0 flex items-center justify-center">
-            Close
-          </span>
-
-        </span>
-
-      </button>
-
-  </div>
+</div>
 <!-- Mobile Navigation Overlay -->
   <div
     id="mobile-navigation"
@@ -140,6 +146,8 @@
 
         <a href="#industries" class="mobile-nav-link">Industries</a>
 
+        <!-- <a href="#contact" data-modal="contact" class="mobile-nav-link">Contact Us</a> -->
+
       </nav>
 
 
@@ -147,15 +155,8 @@
       <div class="mobile-navigation-info flex flex-wrap items-end justify-between gap-6 pt-8">
 
         <!-- Contact Details -->
-        <div class="flex flex-col gap-2 text-[#797979]">
-
-          <a
-            href="#contact"
-            class="transition-colors duration-300 hover:text-[#AA1A2D]"
-          >
-            Contact Us
-          </a>
-
+        <div class="flex flex-col gap-2 text-[#797979]">         
+          <span>Reach us</span>
           <a
             href="mailto:info@corefill500.com"
             class="transition-colors duration-300 hover:text-[#AA1A2D]"
@@ -899,7 +900,11 @@
     <div class="mx-auto w-full max-w-[var(--container-mobile)] md:max-w-[var(--container-tablet)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px]">
       <h2 class="text-[clamp(1.875rem,1.875rem+20*(100vw-768px)/600,3.125rem)]">Know more about the product</h2>
       <p class="mx-auto max-w-[37.9375rem] mt-[clamp(1.5rem,1.5rem+15*(100vw-375px)/1065,2.4375rem)] text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)] mb-[clamp(2rem,2rem+19*(100vw-375px)/1065,3.1875rem)] text-[#414141]">Enter your project zip code to locate a factory-certified Core-Fill 500 contractor in your area.</p>
-      <a href="" class="inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-6 py-4 text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out group">
+      <a
+          href="#contact"
+          data-modal="contact"
+          class="inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-6 py-4 text-white transition-all duration-300 ease-in-out hover:bg-[#8F1626] group"
+        >
         <span class="hover_wrap overflow-clip flex">
               <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
              Contact Now
@@ -967,7 +972,180 @@
 
   </div>
 </footer>
+<!-- Contact Modal -->
+<div
+  id="site-modal"
+  class="fixed inset-0 z-[99] flex justify-end overflow-hidden"
+  aria-hidden="true"
+>
+  <!-- Overlay -->
+  <div class="modal__overlay absolute inset-0 bg-black/60 opacity-0"></div>
 
+  <!-- Modal Container -->
+  <div class="modalContainer relative z-[1] flex h-[calc(100dvh-32px)] min-h-0 w-full max-w-[524px] flex-col overflow-hidden rounded-2xl bg-[#570010] p-4 text-white opacity-0 my-4 mr-4 sm:w-[60vw] sm:min-w-[38%]">
+
+    <div class="flex min-h-0 h-full flex-col gap-8 overflow-y-auto overscroll-contain scrollbar-none">
+      <!-- Close Button -->
+      <button
+        type="button"
+        class="close_modal sticky top-0 z-10 ml-auto flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-white/10 transition-colors hover:bg-white/20"
+        aria-label="Close modal"
+      >
+        <span class="absolute h-[2px] w-5 rotate-45 bg-white"></span>
+        <span class="absolute h-[2px] w-5 -rotate-45 bg-white"></span>
+      </button>
+
+      <!-- Contact Form -->
+      <div id="modalContactForm" class="modalContent col-span-full">
+
+        <div class="mb-8">
+          <span class="mb-3 block text-sm uppercase tracking-wider text-white/60">
+            Get in touch
+          </span>
+
+          <h2 class="text-3xl font-medium sm:text-4xl">
+            Let's talk about your project.
+          </h2>
+
+          <p class="mt-4 text-base font-normal leading-relaxed text-white/70">
+            Tell us a little about your project. Our team will help you find
+            the right Core-Fill 500 solution.
+          </p>
+        </div>
+
+        <form id="contact-form" novalidate class="grid gap-5">
+
+          <!-- Business Name -->
+          <div>
+            <label for="business-name" class="mb-2 block text-sm">
+              Name of your business *
+            </label>
+
+            <input
+              id="business-name"
+              name="businessName"
+              type="text"
+              placeholder="Business name"
+              autocomplete="name"
+              class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+            />
+
+            <p data-error="name" class="mt-1 hidden text-sm text-red-300"></p>
+          </div>
+
+          <!-- Contact Name -->
+          <div>
+            <label for="contact-person" class="mb-2 block text-sm">
+              Your Name *
+            </label>
+
+            <input
+              id="your-name"
+              name="yourName"
+              type="text"
+              placeholder="Your name"
+              autocomplete="name"
+              class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+            />
+
+            <p data-error="contactName" class="mt-1 hidden text-sm text-red-300"></p>
+          </div>
+
+          <!-- Phone -->
+          <div>
+            <label for="contact-phone" class="mb-2 block text-sm">
+              Phone *
+            </label>
+
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              placeholder="+1 000 000 0000"
+              autocomplete="tel"
+              class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+            />
+
+            <p data-error="phone" class="mt-1 hidden text-sm text-red-300"></p>
+          </div>
+
+          <!-- Email -->
+          <div>
+            <label for="contact-email" class="mb-2 block text-sm">
+              Email *
+            </label>
+
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+            />
+
+            <p data-error="email" class="mt-1 hidden text-sm text-red-300"></p>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <label for="contact-message" class="mb-2 block text-sm">
+              Message *
+            </label>
+
+            <textarea
+              id="contact-message"
+              name="message"
+              rows="4"
+              placeholder="Tell us about your project..."
+              class="form-input w-full border-0 border-b resize-none border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+            ></textarea>
+
+            <p data-error="message" class="mt-1 hidden text-sm text-red-300"></p>
+          </div>
+
+          <!-- Consent -->
+          <div>
+            <label class="flex cursor-pointer items-start gap-3 text-sm font-normal leading-relaxed text-white/80">
+
+              <input
+                type="checkbox"
+                name="consent"
+                class="mt-1 h-4 w-4 shrink-0 accent-[#AA1A2D]"
+              />
+
+              <span>
+                I agree to be contacted regarding my inquiry and accept the
+                privacy policy. *
+              </span>
+
+            </label>
+
+            <p data-error="consent" class="mt-1 hidden text-sm text-red-300"></p>
+          </div>
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="mt-2 inline-flex items-center justify-center rounded-lg bg-[#AA1A2D] px-6 py-4 text-white transition-colors duration-300 hover:bg-[#8F1626] disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <span data-submit-text>Send Inquiry</span>
+          </button>
+
+          <!-- Form Status -->
+          <p
+            id="contact-form-status"
+            class="hidden text-sm"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
 <script src="./assets/js/main.js"></script>
 </body>
 </html>

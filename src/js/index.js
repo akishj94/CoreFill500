@@ -1,9 +1,9 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
+import { initLenis } from './smoothScroll.js';
 import { interactiveModel } from './model.js';
-
 import { setInitialStates, initScrollAnimations } from './animations';
+import "./contact-form.js";
 gsap.registerPlugin(ScrollTrigger);
 // ScrollTrigger.config({ ignoreMobileResize: true })
 
@@ -11,67 +11,8 @@ import Swiper from 'swiper';
 import { EffectFade, Autoplay, Navigation } from 'swiper/modules';
 // import Swiper and modules styles
 const wallViewer = interactiveModel();
-function initLenis(){
-    const lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    prevent: (node) => {
-        return node.closest('.modalContainer');
-    }
-    });
 
-    lenis.on('scroll', ScrollTrigger.update);
-
-    gsap.ticker.add((time) => {
-    lenis.raf(time * 1000);
-    });
-    gsap.ticker.lagSmoothing(0);
-
-    ScrollLock.registerLenis(lenis);
-    return lenis;
-}
-const ScrollLock = ( function () {
-    let scrollY      = 0;
-    let lockCount    = 0; // reference count — safe for nested lock calls
-    let lenisInstance = null;
-
-    function registerLenis( lenis ) {
-        lenisInstance = lenis;
-    }
-
-    function lock() {
-        lockCount++;
-        if ( lockCount > 1 ) return; // already locked
-
-        if ( lenisInstance ) {
-            lenisInstance.stop();
-        } else {
-            scrollY                      = window.scrollY;
-            document.body.style.overflow = 'hidden';
-            document.body.style.position = 'fixed';
-            document.body.style.top      = `-${ scrollY }px`;
-            document.body.style.width    = '100%';
-        }
-    }
-
-    function unlock() {
-        if ( lockCount <= 0 ) return;
-        lockCount--;
-        if ( lockCount > 0 ) return; // something else still needs the lock
-
-        if ( lenisInstance ) {
-            lenisInstance.start();
-        } else {
-            document.body.style.overflow = '';
-            document.body.style.position = '';
-            document.body.style.top      = '';
-            document.body.style.width    = '';
-            window.scrollTo( 0, scrollY );
-        }
-    }
-
-    return { registerLenis, lock, unlock };
-} )();
+const lenis = initLenis();
 
 function swiperSliders(){
     const swiper = new Swiper('.aia_spec .swiper', {
@@ -98,211 +39,211 @@ function swiperSliders(){
     });
 }
 
-function interactiveMedia() {
+// function interactiveMedia() {
 
-    const section = document.querySelector(".interactive_media_sec");
+//     const section = document.querySelector(".interactive_media_sec");
 
-    if (!section) return;
+//     if (!section) return;
 
-    const image = section.querySelector(".interactive-image");
-    const overlay = section.querySelector(".interactive-overlay");
-    const hotspots = [...section.querySelectorAll(".hotspot")];
-    const items = section.querySelectorAll(".interactive_content li span.text");
-    const overlayItems = section.querySelectorAll('.media__overlay')
+//     const image = section.querySelector(".interactive-image");
+//     const overlay = section.querySelector(".interactive-overlay");
+//     const hotspots = [...section.querySelectorAll(".hotspot")];
+//     const items = section.querySelectorAll(".interactive_content li span.text");
+//     const overlayItems = section.querySelectorAll('.media__overlay')
 
-    const zooms = [
-        {
-            scale: 2.2,
-            x: -120,
-            y: -40
-        },
-        {
-            scale: 2.8,
-            x: -420,
-            y: -180
-        },
-        {
-            scale: 3,
-            x: -430,
-            y: -380
-        }
-    ];
+//     const zooms = [
+//         {
+//             scale: 2.2,
+//             x: -120,
+//             y: -40
+//         },
+//         {
+//             scale: 2.8,
+//             x: -420,
+//             y: -180
+//         },
+//         {
+//             scale: 3,
+//             x: -430,
+//             y: -380
+//         }
+//     ];
 
-    let active = -1;
+//     let active = -1;
 
-    function startPulse(hotspot) {
+//     function startPulse(hotspot) {
 
-        const pulse = hotspot.querySelector(".pulse");
+//         const pulse = hotspot.querySelector(".pulse");
 
-        gsap.killTweensOf(pulse);
+//         gsap.killTweensOf(pulse);
 
-        gsap.fromTo(
-            pulse,
-            {
-                scale: 1,
-                opacity: 0.35,
-                transformOrigin: "center center"
-            },
-            {
-                scale: 1.45,
-                opacity: 0,
-                duration: 1.4,
-                ease: "power1.out",
-                repeat: -1
-            }
-        );
+//         gsap.fromTo(
+//             pulse,
+//             {
+//                 scale: 1,
+//                 opacity: 0.35,
+//                 transformOrigin: "center center"
+//             },
+//             {
+//                 scale: 1.45,
+//                 opacity: 0,
+//                 duration: 1.4,
+//                 ease: "power1.out",
+//                 repeat: -1
+//             }
+//         );
 
-    }
+//     }
 
-    hotspots.forEach(startPulse);
+//     hotspots.forEach(startPulse);
 
-    function reset() {
+//     function reset() {
 
-        active = -1;
+//         active = -1;
 
-        hotspots.forEach(h => {
-            h.classList.remove("active");
-            startPulse(h);
-        });
+//         hotspots.forEach(h => {
+//             h.classList.remove("active");
+//             startPulse(h);
+//         });
 
-        gsap.to(image, {
-            scale: 1,
-            x: 0,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.inOut"
-        });
+//         gsap.to(image, {
+//             scale: 1,
+//             x: 0,
+//             y: 0,
+//             duration: 0.8,
+//             ease: "power3.inOut"
+//         });
 
-        gsap.to(overlay, {
-            opacity: 1,
-            duration: 0.3,
-            pointerEvents: "auto"
-        });
+//         gsap.to(overlay, {
+//             opacity: 1,
+//             duration: 0.3,
+//             pointerEvents: "auto"
+//         });
 
-        gsap.to(items, {
-            opacity: 0.35,
-            duration: 0.3
-        });
+//         gsap.to(items, {
+//             opacity: 0.35,
+//             duration: 0.3
+//         });
 
-        gsap.to(overlayItems, {
-            opacity: 0,
-            duration: 0.3
-        })
+//         gsap.to(overlayItems, {
+//             opacity: 0,
+//             duration: 0.3
+//         })
 
-    }
+//     }
 
-    function activate(index) {
+//     function activate(index) {
 
-    active = index;
+//     active = index;
 
-    hotspots.forEach((hotspot, i) => {
+//     hotspots.forEach((hotspot, i) => {
 
-        hotspot.classList.toggle("active", i === index);
+//         hotspot.classList.toggle("active", i === index);
 
-        const pulse = hotspot.querySelector(".pulse");
+//         const pulse = hotspot.querySelector(".pulse");
 
-        if (i === index) {
-            gsap.killTweensOf(pulse);
-            gsap.set(pulse, {
-                scale: 1,
-                opacity: .35
-            });
-        } else {
-            startPulse(hotspot);
-        }
+//         if (i === index) {
+//             gsap.killTweensOf(pulse);
+//             gsap.set(pulse, {
+//                 scale: 1,
+//                 opacity: .35
+//             });
+//         } else {
+//             startPulse(hotspot);
+//         }
 
-    });
+//     });
 
-    items.forEach((item, i) => {
-        gsap.to(item, {
-            opacity: i === index ? 1 : .35,
-            duration: .3
-        });
-    });
-    overlayItems.forEach((item, i) => {
-        gsap.to(item, {
-            opacity: i === index ? 1 : 0,
-            duration: .3
-        });
-    });
+//     items.forEach((item, i) => {
+//         gsap.to(item, {
+//             opacity: i === index ? 1 : .35,
+//             duration: .3
+//         });
+//     });
+//     overlayItems.forEach((item, i) => {
+//         gsap.to(item, {
+//             opacity: i === index ? 1 : 0,
+//             duration: .3
+//         });
+//     });
 
-    const hotspot = hotspots[index];
+//     const hotspot = hotspots[index];
 
-    // Position of hotspot in SVG coordinates
-    const svgPoint = hotspot.transform.baseVal.getItem(0);
+//     // Position of hotspot in SVG coordinates
+//     const svgPoint = hotspot.transform.baseVal.getItem(0);
 
-    const hx = svgPoint.matrix.e;
-    const hy = svgPoint.matrix.f;
+//     const hx = svgPoint.matrix.e;
+//     const hy = svgPoint.matrix.f;
 
-    // Image dimensions
-    const width = image.clientWidth;
-    const height = image.clientHeight;
+//     // Image dimensions
+//     const width = image.clientWidth;
+//     const height = image.clientHeight;
 
-    // SVG viewBox
-    const viewBox = overlay.viewBox.baseVal;
+//     // SVG viewBox
+//     const viewBox = overlay.viewBox.baseVal;
 
-    // Convert SVG coords to image pixels
-    const px = hx / viewBox.width * width;
-    const py = hy / viewBox.height * height;
+//     // Convert SVG coords to image pixels
+//     const px = hx / viewBox.width * width;
+//     const py = hy / viewBox.height * height;
 
-    const scale = zooms[index].scale;
+//     const scale = zooms[index].scale;
 
-    // Center hotspot in container
-    const x = width / 2 - px * scale;
-    const y = height / 2 - py * scale;
+//     // Center hotspot in container
+//     const x = width / 2 - px * scale;
+//     const y = height / 2 - py * scale;
 
-    gsap.to(image, {
-        scale,
-        x,
-        y,
-        duration: 1,
-        ease: "power3.inOut"
-    });
+//     gsap.to(image, {
+//         scale,
+//         x,
+//         y,
+//         duration: 1,
+//         ease: "power3.inOut"
+//     });
 
-    gsap.to(overlay, {
-        opacity: 0,
-        pointerEvents: "none",
-        duration: .3
-    });
+//     gsap.to(overlay, {
+//         opacity: 0,
+//         pointerEvents: "none",
+//         duration: .3
+//     });
 
-}
+// }
 
-    hotspots.forEach(hotspot => {
+//     hotspots.forEach(hotspot => {
 
-        hotspot.addEventListener("click", (e) => {
+//         hotspot.addEventListener("click", (e) => {
 
-            e.stopPropagation();
+//             e.stopPropagation();
 
-            const index = Number(hotspot.dataset.index);
+//             const index = Number(hotspot.dataset.index);
 
-            if (index === active) {
-                reset();
-            } else {
-                activate(index);
-            }
+//             if (index === active) {
+//                 reset();
+//             } else {
+//                 activate(index);
+//             }
 
-        });
+//         });
 
-    });
+//     });
 
-    document.addEventListener("click", () => {
+//     document.addEventListener("click", () => {
 
-        if (active !== -1) {
-            reset();
-        }
+//         if (active !== -1) {
+//             reset();
+//         }
 
-    });
+//     });
 
-    ScrollTrigger.addEventListener("refresh", () => {
-        // if (active !== -1) {
-        //     activate(active, true);
-        // }
-        if (active !== -1) {
-            reset();
-        }
-    });
+//     ScrollTrigger.addEventListener("refresh", () => {
+//         // if (active !== -1) {
+//         //     activate(active, true);
+//         // }
+//         if (active !== -1) {
+//             reset();
+//         }
+//     });
 
-}
+// }
 
 
 function initImageSequence() {
@@ -689,7 +630,7 @@ function initNavigation() {
     isAnimating = true;
 
     menu.classList.remove("invisible");
-
+    
     gsap.set(menu, {
       autoAlpha: 1
     });
