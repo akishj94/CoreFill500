@@ -1,4 +1,3 @@
-
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -17,7 +16,8 @@ import { gsap } from 'gsap';
  * </div>
  *
  * Optional:
- * .media__overlay elements with data-target="1", "2", "3"
+ * Titles (li) and .media__overlay elements need data-hotspot="N",
+ * matching the Hotspot_N anchor in the GLB.
  *
  * Usage:
  *
@@ -33,7 +33,7 @@ import { gsap } from 'gsap';
  *   cameraElevation: 14.5,
  *   cameraDistanceMultiplier: 0.75,
  *
- *   hotspotZoomDistances: [2.65, 1.85, 1.85],
+ *   hotspotZoomDistances: { 1: 0.16, 2: 0.9, 3: 0.9 },
  *
  *   minPolarAngle: 48,
  *   maxPolarAngle: 112,
@@ -59,10 +59,13 @@ export function interactiveModel(options = {}) {
     cameraDistanceMultiplier = 0.62,
 
     // Individual hotspot zoom distances
-    hotspotZoomDistances = [0.16, 0.9, 0.9],
+    hotspotZoomDistances = { 1: 0.16, 2: 0.9, 3: 0.9 },
 
     // Camera elevation per hotspot, to look down into the cavity
-    hotspotElevations = [70, 40, 40],
+    hotspotElevations = { 1: 70, 2: 40, 3: 40 },
+
+    // Marker size multiplier on small screens
+    mobileHotspotScale = 1.8,
 
     // Free-form camera restrictions
     minPolarAngle = 48,
@@ -208,11 +211,11 @@ export function interactiveModel(options = {}) {
   const hitTargets = [];
 
   const listItems = [
-    ...section.querySelectorAll('.interactive_content li'),
+    ...section.querySelectorAll('.interactive_content li[data-hotspot]'),
   ];
 
   const overlays = [
-    ...section.querySelectorAll('.media__overlay'),
+    ...section.querySelectorAll('.media__overlay[data-hotspot]'),
   ];
 
   const contentItems = listItems.map(
@@ -233,7 +236,7 @@ export function interactiveModel(options = {}) {
   let baseCameraPosition = new THREE.Vector3();
   let baseTarget = new THREE.Vector3();
 
-  let activeIndex = -1;
+  let activeId = -1;
 
   let freeFormEnabled = Boolean(freeFormView);
 
@@ -249,7 +252,7 @@ export function interactiveModel(options = {}) {
   // Hotspots
   // --------------------------------------------------
 
-  function createHotspot(anchor, index) {
+  function createHotspot(anchor, id) {
     const position = new THREE.Vector3();
 
     // Preserve the original GLB anchor position.
@@ -257,9 +260,9 @@ export function interactiveModel(options = {}) {
 
     const group = new THREE.Group();
 
-    group.name = `Hotspot_Marker_${index + 1}`;
+    group.name = `Hotspot_Marker_${id}`;
     group.position.copy(position);
-    group.userData.index = index;
+    group.userData.id = id;
 
     const pulseMaterial = new THREE.MeshBasicMaterial({
       color: pulseColor,
@@ -294,12 +297,18 @@ export function interactiveModel(options = {}) {
     pulse.renderOrder = 20;
     dot.renderOrder = 21;
 
-    group.add(pulse, dot);
+    // Invisible, fixed-size tap area (the pulse shrinks as it animates).
+    const hitArea = new THREE.Mesh(
+      new THREE.CircleGeometry(0.058, 32),
+      new THREE.MeshBasicMaterial({ visible: false })
+    );
+
+    group.add(pulse, dot, hitArea);
     scene.add(group);
 
     hotspots.push(group);
 
-    hitTargets.push(pulse, dot);
+    hitTargets.push(hitArea);
 
     // Pulse starts small.
     pulse.scale.setScalar(0.05);
@@ -336,19 +345,6 @@ export function interactiveModel(options = {}) {
       }
     );
   }
-  function updateHotspotScale() {
-    hotspots.forEach((marker) => {
-      const distance = camera.position.distanceTo(
-        marker.position
-      );
-
-      const scale = distance / baseCameraPosition.distanceTo(
-        baseTarget
-      );
-
-      marker.scale.setScalar(scale);
-    });
-  }
   // --------------------------------------------------
   // Hotspot visibility
   // --------------------------------------------------
@@ -367,31 +363,21 @@ export function interactiveModel(options = {}) {
   // Content and overlays
   // --------------------------------------------------
 
-  function setContentState(index) {
+  function setContentState(id) {
     contentItems.forEach((item, i) => {
       gsap.to(item, {
-        opacity:
-          index === -1
-            ? 0.35
-            : i === index
-              ? 1
-              : 0.35,
-
+        opacity: Number(listItems[i].dataset.hotspot) === id ? 1 : 0.35,
         duration: 0.25,
         overwrite: true,
       });
     });
 
     overlays.forEach((item) => {
-      const target = Number(item.dataset.target) - 1;
-
       gsap.to(item, {
-        opacity: target === index ? 1 : 0,
+        opacity: Number(item.dataset.hotspot) === id ? 1 : 0,
         duration: 0.25,
         overwrite: true,
       });
-
-      item.style.pointerEvents = 'none';
     });
   }
 
@@ -477,7 +463,7 @@ export function interactiveModel(options = {}) {
 
     if (
       model &&
-      activeIndex === -1 &&
+      activeId === -1 &&
       !cameraAnimating
     ) {
       updateBaseCamera();
@@ -539,7 +525,7 @@ export function interactiveModel(options = {}) {
         cameraAnimating = false;
 
         controls.enabled =
-          freeFormEnabled && activeIndex === -1;
+          freeFormEnabled && activeId === -1;
 
         if (controls.enabled) {
           controls.update();
@@ -554,50 +540,46 @@ export function interactiveModel(options = {}) {
   // Activate hotspot
   // --------------------------------------------------
 
-  function activate(index) {
-    if (
-      !model ||
-      index < 0 ||
-      index >= hotspots.length
-    ) {
-      return;
-    }
+  function activate(id) {
+    const hotspot = hotspots.find(
+      (marker) => marker.userData.id === id
+    );
+
+    if (!model || !hotspot) return;
 
     // Clicking the currently active hotspot resets.
-    if (activeIndex === index) {
+    if (activeId === id) {
       reset();
       return;
     }
 
-    activeIndex = index;
+    activeId = id;
 
-    setContentState(index);
-
-    const hotspot = hotspots[index];
+    setContentState(id);
 
     const focus = hotspot.position.clone();
 
-    const direction = getInitialDirection(hotspotElevations[index]);
+    const direction = getInitialDirection(hotspotElevations[id]);
 
     const zoomDistance =
-      hotspotZoomDistances[index] || 2.1;
+      hotspotZoomDistances[id] || 2.1;
 
     const destination = focus
       .clone()
       .add(direction.multiplyScalar(zoomDistance));
 
     // Hide the close-up marker so it doesn't cover the foam.
-    hotspots.forEach((marker, i) => {
-      marker.visible = !(i === 0 && index === 0);
+    hotspots.forEach((marker) => {
+      marker.visible = !(id === 1 && marker === hotspot);
       marker.children[1].material.color.setHex(
-        i === index ? 0x780018 : pulseColor
+        marker === hotspot ? 0x780018 : pulseColor
       );
     });
 
     tweenCamera(
       destination,
       focus,
-      index === 0 ? 1.6 : 0.95
+      id === 1 ? 1.6 : 0.95
     );
   }
 
@@ -606,9 +588,9 @@ export function interactiveModel(options = {}) {
   // --------------------------------------------------
 
   function reset() {
-    if (!model || activeIndex === -1) return;
+    if (!model || activeId === -1) return;
 
-    activeIndex = -1;
+    activeId = -1;
 
     setContentState(-1);
 
@@ -674,7 +656,7 @@ export function interactiveModel(options = {}) {
     }
 
     canvas.style.cursor =
-      freeFormEnabled && activeIndex === -1
+      freeFormEnabled && activeId === -1
         ? 'grab'
         : 'default';
   }
@@ -688,7 +670,7 @@ export function interactiveModel(options = {}) {
 
     controls.enabled =
       freeFormEnabled &&
-      activeIndex === -1 &&
+      activeId === -1 &&
       !cameraAnimating;
 
     controls.enableRotate = freeFormEnabled;
@@ -748,16 +730,13 @@ export function interactiveModel(options = {}) {
     );
 
     if (intersections.length) {
-      const index =
-        intersections[0].object.parent.userData.index;
-
-      activate(index);
+      activate(intersections[0].object.parent.userData.id);
 
       return;
     }
 
     // Clicking empty space while zoomed resets.
-    if (activeIndex !== -1) {
+    if (activeId !== -1) {
       reset();
     }
   }
@@ -767,7 +746,7 @@ export function interactiveModel(options = {}) {
   // --------------------------------------------------
 
 function onOutsideClick(event) {
-  if (activeIndex === -1) return;
+  if (activeId === -1) return;
 
   // Ignore clicks on the canvas (hotspot interactions are handled separately).
   if (canvas.contains(event.target)) return;
@@ -786,8 +765,8 @@ function onOutsideClick(event) {
   // Content click
   // --------------------------------------------------
 
-  listItems.forEach((item, index) => {
-    const handler = () => activate(index);
+  listItems.forEach((item) => {
+    const handler = () => activate(Number(item.dataset.hotspot));
 
     listClickHandlers.push(handler);
 
@@ -850,7 +829,7 @@ function onOutsideClick(event) {
           continue;
         }
 
-        createHotspot(anchor, i);
+        createHotspot(anchor, i + 1);
       }
 
       if (hotspots.length !== 3) {
@@ -936,7 +915,7 @@ function onOutsideClick(event) {
 
     if (
       freeFormEnabled &&
-      activeIndex === -1 &&
+      activeId === -1 &&
       !cameraAnimating
     ) {
       controls.update();
@@ -954,7 +933,9 @@ function onOutsideClick(event) {
       baseTarget
     );
 
-    const scale = distance / baseDistance;
+    const scale =
+      (distance / baseDistance) *
+      (isMobile ? mobileHotspotScale : 1);
 
     marker.scale.setScalar(scale);
   });
@@ -1053,8 +1034,8 @@ function onOutsideClick(event) {
     reset,
     destroy,
 
-    get activeIndex() {
-      return activeIndex;
+    get activeId() {
+      return activeId;
     },
 
     get loaded() {

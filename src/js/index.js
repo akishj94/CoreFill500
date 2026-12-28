@@ -449,7 +449,7 @@ function initNavigation() {
   // Smooth scrolling
   // ----------------------------------
 
-  function smoothScroll(target) {
+  function smoothScroll(target) {    
 
     const element = document.querySelector(target);
 

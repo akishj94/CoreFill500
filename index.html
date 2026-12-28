@@ -187,18 +187,15 @@
         </p>
       </div>
 
-      <div class="fade-up-group mt-[2.875rem] flex flex-wrap justify-center gap-[0.9375rem]">
-        <!-- <a href="" class="fade-up-item inline-flex items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out">
-          Get Product Installed
-        </a> -->
-        <a href="" class="fade-up-item group inline-flex items-center justify-center overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white transition-colors duration-300 ease-in-out hover:bg-[#8F1626]">
+      <div class="fade-up-group mt-[2.875rem] flex flex-wrap justify-center gap-[0.9375rem]">       
+        <button type="button" class="fade-up-item group inline-flex items-center justify-center overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white transition-colors duration-300 ease-in-out hover:bg-[#8F1626]" data-modal="contact">
             <span class="hover_wrap overflow-clip flex">
                 <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
                 Get Product Installed
               </span>
             </span>            
-          </a>
-        <a href="" class="fade-up-item group inline-flex items-center justify-center rounded-[0.625rem] bg-[#9B9B9B] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white hover:bg-[#808080] transition-all duration-300 ease-in-out">
+        </button>
+        <a href="#specifications" class="fade-up-item group inline-flex items-center justify-center rounded-[0.625rem] bg-[#9B9B9B] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white hover:bg-[#808080] transition-all duration-300 ease-in-out">
           <span class="hover_wrap overflow-clip flex">
               <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
               Product Specifications
@@ -238,7 +235,7 @@
 
     <!-- Scroll space -->
     <div class="h-[150vh] max-md:hidden"></div>
-    <div class="relative z-[2] mx-auto h-full w-full max-md:absolute max-md:inset-x-0 max-md:bottom-0 max-md:h-auto max-w-[calc(100%-30px)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px] md:pt-80">
+    <div class="relative z-[2] mx-auto h-full w-full max-md:absolute max-md:inset-x-0 max-md:bottom-[7vh] max-md:h-auto max-w-[calc(100%-30px)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px] md:pt-80">
       <div class="grid h-full gap-10 pb-[clamp(1.5rem,calc(1.5rem+32*(100vw-375px)/1065),3.5rem)] md:gap-[clamp(3.125rem,calc(3.125rem+90*(100vw-375px)/1065),8.75rem)]">
         <div class="sequence-track flex min-w-0 flex-nowrap items-end gap-[clamp(1rem,calc(1rem+8*(100vw-375px)/1065),1.5rem)] md:grid md:gap-[30vh] md:overflow-x-hidden md:self-center">
 
@@ -322,12 +319,32 @@
     id="interactive-model"
     class="absolute inset-0 z-0 block h-full w-full"
   ></canvas>
+          <span
+        class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
+        data-hotspot="1"
+      >
+        Millions of sealed air pockets. That's where the R-value lives.
+      </span>
 
-  <span
+      <span
+        class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
+        data-hotspot="2"
+      >
+        Flows around conduit, wire, and debris
+      </span>
+
+      <span
+        class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
+        data-hotspot="3"
+      >
+        Sets in 10 to 60 seconds. Zero expansion pressure
+      </span>
+  <!-- <span
     class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 hidden -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-white"
-    data-target="3"
+    data-target="1"
   >
-    Millions of sealed air pockets. That's where the R-value lives.
+    Flows around conduit, wire, and debris
+    
   </span>
 
   <span
@@ -341,8 +358,8 @@
     class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 hidden -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-white"
     data-target="3"
   >
-    Flows around conduit, wire, and debris
-  </span>
+    Millions of sealed air pockets. That's where the R-value lives.
+  </span> -->
 </div>
       </div>
 
@@ -355,17 +372,17 @@
             <p class="text-[clamp(1rem,calc(1rem+4*(100vw-768px)/600),1.25rem)]">Sealed aminoplast cells trap air — delivering superior R-values across all CMU block densities. Outperforms loose-fill perlite and zonolite, which settle over time.</p>
 
             <ul class="mt-[clamp(2.25rem,calc(2.25rem+29*(100vw-375px)/1065),4.0625rem)] grid list-none gap-[clamp(1.25rem,calc(1.25rem+10*(100vw-375px)/1065),1.875rem)] p-0">
-              <li data-target="1" class="grid gap-[18px] order-3 text-[clamp(1.375rem,calc(1.375rem+6*(100vw-768px)/600),1.75rem)]">
+              <li data-hotspot="3" class="grid gap-[18px] text-[clamp(1.375rem,calc(1.375rem+6*(100vw-768px)/600),1.75rem)]">
                 <span class="bordered_separator" data-border="gray"></span>
-                <span class="text opacity-40">Millions of sealed air pockets. That&rsquo;s where the R-value lives.</span>
+                <span class="text opacity-40">Flows around conduit, wire, and debris</span>
               </li>
-              <li data-target="2" class="grid gap-[18px] text-[clamp(1.375rem,calc(1.375rem+6*(100vw-768px)/600),1.75rem)]">
+              <li data-hotspot="2" class="grid gap-[18px] text-[clamp(1.375rem,calc(1.375rem+6*(100vw-768px)/600),1.75rem)]">
                 <span class="bordered_separator" data-border="gray"></span>
                 <span class="text opacity-40">Sets in 10 to 60 seconds. Zero expansion pressure</span>
               </li>
-              <li data-target="3" class="grid gap-[18px] text-[clamp(1.375rem,calc(1.375rem+6*(100vw-768px)/600),1.75rem)]">
+              <li data-hotspot="1" class="grid gap-[18px] text-[clamp(1.375rem,calc(1.375rem+6*(100vw-768px)/600),1.75rem)]">
                 <span class="bordered_separator" data-border="gray"></span>
-                <span class="text opacity-40">Flows around conduit, wire, and debris</span>
+                <span class="text opacity-40">Millions of sealed air pockets. That&rsquo;s where the R-value lives.</span>
               </li>
             </ul>
           </div>
@@ -949,7 +966,7 @@
       </div>
 
       <div class="footer_cta">
-        <a href="" class="inline-flex items-center justify-center rounded-[0.625rem] px-6 py-4 text-[#AA1A2D] outline outline-1 outline-[#AA1A2D] transition-colors duration-300 ease-in-out hover:bg-[#AA1A2D] hover:text-white">Become an Installer</a>
+        <button type="button" class="inline-flex items-center justify-center rounded-[0.625rem] px-6 py-4 text-[#AA1A2D] outline outline-1 outline-[#AA1A2D] transition-colors duration-300 ease-in-out hover:bg-[#AA1A2D] hover:text-white" data-modal="installer">Become an Installer</button>
       </div>
     </div>
 
@@ -982,7 +999,7 @@
   <div class="modal__overlay absolute inset-0 bg-black/60 opacity-0"></div>
 
   <!-- Modal Container -->
-  <div class="modalContainer relative z-[1] flex h-[calc(100dvh-32px)] min-h-0 w-full max-w-[524px] flex-col overflow-hidden rounded-2xl bg-[#570010] p-4 text-white opacity-0 my-4 mr-4 sm:w-[60vw] sm:min-w-[38%]">
+  <div class="modalContainer relative z-[1] flex h-[calc(100dvh-32px)] min-h-0 w-full mx-auto max-w-[calc(100%-15px)] lg:max-w-[524px] flex-col overflow-hidden rounded-2xl bg-[#570010] p-4 text-white opacity-0 my-4 sm:ml-auto sm:mr-4 sm:w-[60vw] sm:min-w-[38%]">
 
     <div class="flex min-h-0 h-full flex-col gap-8 overflow-y-auto overscroll-contain scrollbar-none">
       <!-- Close Button -->
@@ -1142,7 +1159,142 @@
 
         </form>
       </div>
+      <!-- Installer Form -->
+      
+<div id="modalInstallerForm" class="modalContent col-span-full">
 
+  <!-- Heading -->
+  <div class="mb-8">
+    <span class="mb-3 block text-sm uppercase tracking-wider text-white/60">
+      Become an installer
+    </span>
+
+    <h2 class="text-3xl font-medium sm:text-4xl">
+      Join our installer network.
+    </h2>
+
+    <p class="mt-4 text-base font-normal leading-relaxed text-white/70">
+      Interested in becoming a Core-Fill 500 installer?
+      Tell us a little about yourself and your business.
+      Our team will get in touch to discuss the opportunity.
+    </p>
+  </div>
+
+  <!-- Installer Form -->
+    <form id="installer-form" novalidate class="grid gap-5">
+
+      <!-- Contact Name -->
+      <div>
+        <label for="installer-name" class="mb-2 block text-sm">
+          Your Name *
+        </label>
+
+        <input
+          id="installer-name"
+          name="yourName"
+          type="text"
+          placeholder="Your name"
+          autocomplete="name"
+          class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+        />
+
+        <p data-error="contactName" class="mt-1 hidden text-sm text-red-300"></p>
+      </div>
+
+      <!-- Phone -->
+      <div>
+        <label for="installer-phone" class="mb-2 block text-sm">
+          Phone *
+        </label>
+
+        <input
+          id="installer-phone"
+          name="phone"
+          type="tel"
+          placeholder="+1 000 000 0000"
+          autocomplete="tel"
+          class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+        />
+
+        <p data-error="phone" class="mt-1 hidden text-sm text-red-300"></p>
+      </div>
+
+      <!-- Email -->
+      <div>
+        <label for="installer-email" class="mb-2 block text-sm">
+          Email *
+        </label>
+
+        <input
+          id="installer-email"
+          name="email"
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+        />
+
+        <p data-error="email" class="mt-1 hidden text-sm text-red-300"></p>
+      </div>
+
+      <!-- Message -->
+      <div>
+        <label for="installer-message" class="mb-2 block text-sm">
+          Tell us about yourself *
+        </label>
+
+        <textarea
+          id="installer-message"
+          name="message"
+          rows="4"
+          placeholder="Tell us about your installation experience, business, and location..."
+          class="form-input w-full resize-none border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
+        ></textarea>
+
+        <p data-error="message" class="mt-1 hidden text-sm text-red-300"></p>
+      </div>
+
+      <!-- Consent -->
+      <div>
+        <label class="flex cursor-pointer items-start gap-3 text-sm font-normal leading-relaxed text-white/80">
+
+          <input
+            type="checkbox"
+            name="consent"
+            class="mt-1 h-4 w-4 shrink-0 accent-[#AA1A2D]"
+          />
+
+          <span>
+            I agree to be contacted regarding my installer application
+            and accept the privacy policy. *
+          </span>
+
+        </label>
+
+        <p data-error="consent" class="mt-1 hidden text-sm text-red-300"></p>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="mt-2 inline-flex items-center justify-center rounded-lg bg-[#AA1A2D] px-6 py-4 text-white transition-colors duration-300 hover:bg-[#8F1626] disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        <span data-submit-text>Submit Application</span>
+      </button>
+
+      <!-- Form Status -->
+      <p
+        id="installer-form-status"
+        class="hidden text-sm"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </form>
+
+  </div>
+
+      <!-- Installer Form Ends -->
     </div>
   </div>
 </div>

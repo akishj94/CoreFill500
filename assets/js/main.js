@@ -42910,9 +42910,11 @@ void main() {
       cameraElevation = 24,
       cameraDistanceMultiplier = 0.62,
       // Individual hotspot zoom distances
-      hotspotZoomDistances = [0.16, 0.9, 0.9],
+      hotspotZoomDistances = { 1: 0.16, 2: 0.9, 3: 0.9 },
       // Camera elevation per hotspot, to look down into the cavity
-      hotspotElevations = [70, 40, 40],
+      hotspotElevations = { 1: 70, 2: 40, 3: 40 },
+      // Marker size multiplier on small screens
+      mobileHotspotScale = 1.8,
       // Free-form camera restrictions
       minPolarAngle = 48,
       maxPolarAngle = 112
@@ -43001,10 +43003,10 @@ void main() {
     const hotspots = [];
     const hitTargets = [];
     const listItems = [
-      ...section.querySelectorAll(".interactive_content li")
+      ...section.querySelectorAll(".interactive_content li[data-hotspot]")
     ];
     const overlays = [
-      ...section.querySelectorAll(".media__overlay")
+      ...section.querySelectorAll(".media__overlay[data-hotspot]")
     ];
     const contentItems = listItems.map(
       (item) => item.querySelector(".text") || item
@@ -43015,7 +43017,7 @@ void main() {
     let modelRadius = 1;
     let baseCameraPosition = new Vector3();
     let baseTarget = new Vector3();
-    let activeIndex = -1;
+    let activeId = -1;
     let freeFormEnabled = Boolean(freeFormView);
     let cameraAnimating = false;
     let loadFailed = false;
@@ -43023,13 +43025,13 @@ void main() {
     let loadObserver = null;
     let renderObserver = null;
     let destroyed = false;
-    function createHotspot(anchor2, index) {
+    function createHotspot(anchor2, id) {
       const position = new Vector3();
       anchor2.getWorldPosition(position);
       const group = new Group();
-      group.name = `Hotspot_Marker_${index + 1}`;
+      group.name = `Hotspot_Marker_${id}`;
       group.position.copy(position);
-      group.userData.index = index;
+      group.userData.id = id;
       const pulseMaterial = new MeshBasicMaterial({
         color: pulseColor,
         transparent: true,
@@ -43056,10 +43058,14 @@ void main() {
       );
       pulse.renderOrder = 20;
       dot.renderOrder = 21;
-      group.add(pulse, dot);
+      const hitArea = new Mesh(
+        new CircleGeometry(0.058, 32),
+        new MeshBasicMaterial({ visible: false })
+      );
+      group.add(pulse, dot, hitArea);
       scene.add(group);
       hotspots.push(group);
-      hitTargets.push(pulse, dot);
+      hitTargets.push(hitArea);
       pulse.scale.setScalar(0.05);
       gsapWithCSS.to(pulse.scale, {
         x: 1,
@@ -43088,17 +43094,6 @@ void main() {
         }
       );
     }
-    function updateHotspotScale() {
-      hotspots.forEach((marker) => {
-        const distance = camera.position.distanceTo(
-          marker.position
-        );
-        const scale = distance / baseCameraPosition.distanceTo(
-          baseTarget
-        );
-        marker.scale.setScalar(scale);
-      });
-    }
     function setHotspotsVisibility(visible) {
       hotspots.forEach((marker) => {
         marker.visible = visible;
@@ -43107,22 +43102,20 @@ void main() {
         canvas.style.cursor = "default";
       }
     }
-    function setContentState(index) {
+    function setContentState(id) {
       contentItems.forEach((item, i) => {
         gsapWithCSS.to(item, {
-          opacity: index === -1 ? 0.35 : i === index ? 1 : 0.35,
+          opacity: Number(listItems[i].dataset.hotspot) === id ? 1 : 0.35,
           duration: 0.25,
           overwrite: true
         });
       });
       overlays.forEach((item) => {
-        const target = Number(item.dataset.target) - 1;
         gsapWithCSS.to(item, {
-          opacity: target === index ? 1 : 0,
+          opacity: Number(item.dataset.hotspot) === id ? 1 : 0,
           duration: 0.25,
           overwrite: true
         });
-        item.style.pointerEvents = "none";
       });
     }
     function getFitDistance() {
@@ -43169,7 +43162,7 @@ void main() {
       renderer.setSize(width, height, false);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
-      if (model && activeIndex === -1 && !cameraAnimating) {
+      if (model && activeId === -1 && !cameraAnimating) {
         updateBaseCamera();
       }
     }
@@ -43204,7 +43197,7 @@ void main() {
           controls.target.copy(target);
           camera.lookAt(controls.target);
           cameraAnimating = false;
-          controls.enabled = freeFormEnabled && activeIndex === -1;
+          controls.enabled = freeFormEnabled && activeId === -1;
           if (controls.enabled) {
             controls.update();
           }
@@ -43212,36 +43205,36 @@ void main() {
         }
       });
     }
-    function activate(index) {
-      if (!model || index < 0 || index >= hotspots.length) {
-        return;
-      }
-      if (activeIndex === index) {
+    function activate(id) {
+      const hotspot = hotspots.find(
+        (marker) => marker.userData.id === id
+      );
+      if (!model || !hotspot) return;
+      if (activeId === id) {
         reset();
         return;
       }
-      activeIndex = index;
-      setContentState(index);
-      const hotspot = hotspots[index];
+      activeId = id;
+      setContentState(id);
       const focus = hotspot.position.clone();
-      const direction = getInitialDirection(hotspotElevations[index]);
-      const zoomDistance = hotspotZoomDistances[index] || 2.1;
+      const direction = getInitialDirection(hotspotElevations[id]);
+      const zoomDistance = hotspotZoomDistances[id] || 2.1;
       const destination = focus.clone().add(direction.multiplyScalar(zoomDistance));
-      hotspots.forEach((marker, i) => {
-        marker.visible = !(i === 0 && index === 0);
+      hotspots.forEach((marker) => {
+        marker.visible = !(id === 1 && marker === hotspot);
         marker.children[1].material.color.setHex(
-          i === index ? 7864344 : pulseColor
+          marker === hotspot ? 7864344 : pulseColor
         );
       });
       tweenCamera(
         destination,
         focus,
-        index === 0 ? 1.6 : 0.95
+        id === 1 ? 1.6 : 0.95
       );
     }
     function reset() {
-      if (!model || activeIndex === -1) return;
-      activeIndex = -1;
+      if (!model || activeId === -1) return;
+      activeId = -1;
       setContentState(-1);
       hotspots.forEach((marker) => {
         marker.visible = true;
@@ -43279,11 +43272,11 @@ void main() {
         canvas.style.cursor = "pointer";
         return;
       }
-      canvas.style.cursor = freeFormEnabled && activeIndex === -1 ? "grab" : "default";
+      canvas.style.cursor = freeFormEnabled && activeId === -1 ? "grab" : "default";
     }
     function setFreeFormView(enabled = true) {
       freeFormEnabled = Boolean(enabled);
-      controls.enabled = freeFormEnabled && activeIndex === -1 && !cameraAnimating;
+      controls.enabled = freeFormEnabled && activeId === -1 && !cameraAnimating;
       controls.enableRotate = freeFormEnabled;
       controls.enableZoom = freeFormEnabled;
       controls.enablePan = freeFormEnabled;
@@ -43315,16 +43308,15 @@ void main() {
         false
       );
       if (intersections.length) {
-        const index = intersections[0].object.parent.userData.index;
-        activate(index);
+        activate(intersections[0].object.parent.userData.id);
         return;
       }
-      if (activeIndex !== -1) {
+      if (activeId !== -1) {
         reset();
       }
     }
     function onOutsideClick(event) {
-      if (activeIndex === -1) return;
+      if (activeId === -1) return;
       if (canvas.contains(event.target)) return;
       const clickedTitle = listItems.some(
         (item) => item.contains(event.target)
@@ -43332,8 +43324,8 @@ void main() {
       if (clickedTitle) return;
       reset();
     }
-    listItems.forEach((item, index) => {
-      const handler = () => activate(index);
+    listItems.forEach((item) => {
+      const handler = () => activate(Number(item.dataset.hotspot));
       listClickHandlers.push(handler);
       item.addEventListener("click", handler);
       item.style.cursor = "pointer";
@@ -43373,7 +43365,7 @@ void main() {
             );
             continue;
           }
-          createHotspot(anchor2, i);
+          createHotspot(anchor2, i + 1);
         }
         if (hotspots.length !== 3) {
           console.warn(
@@ -43430,7 +43422,7 @@ void main() {
     resizeObserver.observe(canvas);
     const render3 = () => {
       if (destroyed) return;
-      if (freeFormEnabled && activeIndex === -1 && !cameraAnimating) {
+      if (freeFormEnabled && activeId === -1 && !cameraAnimating) {
         controls.update();
       }
       hotspots.forEach((marker) => {
@@ -43441,7 +43433,7 @@ void main() {
         const baseDistance = baseCameraPosition.distanceTo(
           baseTarget
         );
-        const scale = distance / baseDistance;
+        const scale = distance / baseDistance * (isMobile ? mobileHotspotScale : 1);
         marker.scale.setScalar(scale);
       });
       renderer.render(scene, camera);
@@ -43505,8 +43497,8 @@ void main() {
       activate,
       reset,
       destroy,
-      get activeIndex() {
-        return activeIndex;
+      get activeId() {
+        return activeId;
       },
       get loaded() {
         return Boolean(model) && !loadFailed;
@@ -64438,12 +64430,116 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       init_gsap();
       init_zod();
       init_smoothScroll();
-      function initContactForm() {
-        const form = document.getElementById("contact-form");
-        if (!form) return;
-        const status = document.getElementById("contact-form-status");
-        const submitBtn = form.querySelector('[type="submit"]');
-        const submitText = form.querySelector("[data-submit-text]");
+      function initForms() {
+        function initForm({
+          formId,
+          statusId,
+          endpoint,
+          schema,
+          submitLabel
+        }) {
+          const form = document.getElementById(formId);
+          if (!form) return;
+          if (form.dataset.initialized === "true") return;
+          form.dataset.initialized = "true";
+          const status = document.getElementById(statusId);
+          const submitBtn = form.querySelector('[type="submit"]');
+          const submitText = form.querySelector("[data-submit-text]");
+          if (!status || !submitBtn || !submitText) return;
+          function clearErrors() {
+            form.querySelectorAll("[data-error]").forEach((error63) => {
+              error63.textContent = "";
+              error63.classList.add("hidden");
+            });
+            form.querySelectorAll(".form-input").forEach((input2) => {
+              input2.classList.remove("border-red-400");
+              input2.removeAttribute("aria-invalid");
+            });
+          }
+          function showErrors(errors) {
+            clearErrors();
+            errors.forEach((error63) => {
+              const field = error63.path[0];
+              const errorElement = form.querySelector(
+                `[data-error="${field}"]`
+              );
+              if (!errorElement) return;
+              errorElement.textContent = error63.message;
+              errorElement.classList.remove("hidden");
+              const input2 = form.elements.namedItem(field);
+              if (input2 && input2.type !== "checkbox") {
+                input2.classList.add("border-red-400");
+                input2.setAttribute("aria-invalid", "true");
+              }
+            });
+          }
+          form.addEventListener("input", (event) => {
+            const field = event.target.name;
+            if (!field) return;
+            const errorElement = form.querySelector(
+              `[data-error="${field}"]`
+            );
+            if (errorElement) {
+              errorElement.textContent = "";
+              errorElement.classList.add("hidden");
+            }
+            event.target.classList.remove("border-red-400");
+            event.target.removeAttribute("aria-invalid");
+          });
+          form.addEventListener("change", (event) => {
+            if (event.target.name !== "consent") return;
+            const error63 = form.querySelector('[data-error="consent"]');
+            if (error63) {
+              error63.textContent = "";
+              error63.classList.add("hidden");
+            }
+          });
+          form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (submitBtn.disabled) return;
+            clearErrors();
+            status.textContent = "";
+            status.className = "hidden text-sm";
+            const formData = new FormData(form);
+            const payload = {
+              ...Object.fromEntries(formData.entries()),
+              consent: formData.get("consent") === "on"
+            };
+            const result = schema.safeParse(payload);
+            if (!result.success) {
+              showErrors(result.error.issues);
+              const firstInvalidField = result.error.issues[0].path[0];
+              const firstInvalidInput = form.elements.namedItem(firstInvalidField);
+              firstInvalidInput?.focus();
+              return;
+            }
+            submitBtn.disabled = true;
+            submitText.textContent = "Sending...";
+            try {
+              const response = await fetch(endpoint, {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json"
+                },
+                body: JSON.stringify(result.data)
+              });
+              if (!response.ok) {
+                throw new Error("Unable to submit your request. Please try again.");
+              }
+              status.textContent = "Thank you! Your submission has been received.";
+              status.className = "text-sm text-green-300";
+              status.setAttribute("role", "status");
+              form.reset();
+            } catch (error63) {
+              status.textContent = error63.message || "Something went wrong. Please try again.";
+              status.className = "text-sm text-red-300";
+              status.setAttribute("role", "alert");
+            } finally {
+              submitBtn.disabled = false;
+              submitText.textContent = submitLabel;
+            }
+          });
+        }
         const contactSchema = external_exports.object({
           name: external_exports.string().trim().min(2, "Please enter at least 2 characters.").max(100, "Name is too long."),
           contactName: external_exports.string().trim().min(2, "Please enter your name.").max(100, "The name is too long."),
@@ -64457,96 +64553,31 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             message: "Please accept the consent to continue."
           })
         });
-        function clearErrors() {
-          form.querySelectorAll("[data-error]").forEach((error63) => {
-            error63.textContent = "";
-            error63.classList.add("hidden");
-          });
-          form.querySelectorAll(".form-input").forEach((input2) => {
-            input2.classList.remove("border-red-400");
-          });
-          const consentError = form.querySelector('[name="consent"]')?.closest("div");
-          consentError?.querySelector("[data-error]")?.classList.add("hidden");
-        }
-        function showErrors(errors) {
-          clearErrors();
-          errors.forEach((error63) => {
-            const field = error63.path[0];
-            const errorElement = form.querySelector(
-              `[data-error="${field}"]`
-            );
-            if (!errorElement) return;
-            errorElement.textContent = error63.message;
-            errorElement.classList.remove("hidden");
-            const input2 = form.elements.namedItem(field);
-            if (input2 && input2.type !== "checkbox") {
-              input2.classList.add("border-red-400");
-            }
-          });
-        }
-        form.addEventListener("input", (event) => {
-          const field = event.target.name;
-          if (!field) return;
-          const errorElement = form.querySelector(
-            `[data-error="${field}"]`
-          );
-          if (errorElement) {
-            errorElement.textContent = "";
-            errorElement.classList.add("hidden");
-          }
-          event.target.classList.remove("border-red-400");
+        const installerSchema = external_exports.object({
+          contactName: external_exports.string().trim().min(2, "Please enter your name.").max(100, "The name is too long."),
+          phone: external_exports.string().trim().min(7, "Please enter a valid phone number.").max(20, "Phone number is too long.").regex(
+            /^\+?[0-9\s().-]+$/,
+            "Please enter a valid phone number."
+          ),
+          email: external_exports.string().trim().email("Please enter a valid email address.").max(254, "Email address is too long."),
+          message: external_exports.string().trim().min(10, "Please tell us a little more about yourself.").max(2e3, "Message cannot exceed 2000 characters."),
+          consent: external_exports.boolean().refine((value) => value === true, {
+            message: "Please accept the consent to continue."
+          })
         });
-        form.addEventListener("change", (event) => {
-          if (event.target.name !== "consent") return;
-          const error63 = form.querySelector('[data-error="consent"]');
-          error63.textContent = "";
-          error63.classList.add("hidden");
+        initForm({
+          formId: "contact-form",
+          statusId: "contact-form-status",
+          endpoint: "/api/contact",
+          schema: contactSchema,
+          submitLabel: "Send Inquiry"
         });
-        form.addEventListener("submit", async (event) => {
-          event.preventDefault();
-          clearErrors();
-          status.classList.add("hidden");
-          const formData = new FormData(form);
-          const payload = {
-            name: formData.get("businessName"),
-            contactName: formData.get("yourName"),
-            phone: formData.get("phone"),
-            email: formData.get("email"),
-            message: formData.get("message"),
-            consent: formData.get("consent") === "on"
-          };
-          const result = contactSchema.safeParse(payload);
-          if (!result.success) {
-            showErrors(result.error.issues);
-            const firstInvalidField = result.error.issues[0].path[0];
-            form.elements.namedItem(firstInvalidField)?.focus();
-            return;
-          }
-          submitBtn.disabled = true;
-          submitText.textContent = "Sending...";
-          try {
-            const response = await fetch("/api/contact", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json"
-              },
-              body: JSON.stringify(result.data)
-            });
-            if (!response.ok) {
-              throw new Error("Unable to submit your inquiry.");
-            }
-            status.textContent = "Thank you! Your inquiry has been submitted successfully.";
-            status.className = "text-sm text-green-300";
-            status.setAttribute("role", "status");
-            form.reset();
-          } catch (error63) {
-            status.textContent = error63.message || "Something went wrong. Please try again.";
-            status.className = "text-sm text-red-300";
-            status.setAttribute("role", "alert");
-          } finally {
-            submitBtn.disabled = false;
-            submitText.textContent = "Send Inquiry";
-          }
+        initForm({
+          formId: "installer-form",
+          statusId: "installer-form-status",
+          endpoint: "/api/installer",
+          schema: installerSchema,
+          submitLabel: "Submit Application"
         });
       }
       function initContactModal() {
@@ -64556,15 +64587,34 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         const container = modal.querySelector(".modalContainer");
         const closeBtn = modal.querySelector(".close_modal");
         if (!overlay || !container || !closeBtn) return;
+        const modalContents = {
+          contact: {
+            element: document.getElementById("modalContactForm"),
+            label: "Contact form"
+          },
+          installer: {
+            element: document.getElementById("modalInstallerForm"),
+            label: "Become an Installer form"
+          }
+        };
+        Object.values(modalContents).forEach((config4) => {
+          if (!config4.element) return;
+          config4.element.hidden = true;
+          config4.element.inert = true;
+          config4.element.setAttribute("aria-hidden", "true");
+        });
         let isOpen = false;
         let isClosing = false;
+        let isScrollLocked = false;
         let lastFocused = null;
+        let activeContent = null;
         let activeTimeline = null;
         modal.setAttribute("role", "dialog");
         modal.setAttribute("aria-modal", "true");
         modal.setAttribute("aria-label", "Contact form");
         modal.setAttribute("aria-hidden", "true");
         closeBtn.setAttribute("aria-label", "Close modal");
+        container.setAttribute("tabindex", "-1");
         function getHiddenPosition() {
           return container.offsetWidth + 32;
         }
@@ -64576,16 +64626,37 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           autoAlpha: 0
         });
         gsapWithCSS.set(container, {
-          x: () => getHiddenPosition(),
+          x: getHiddenPosition(),
           autoAlpha: 0,
           force3D: true
         });
+        function showContent(type) {
+          const selected = modalContents[type];
+          if (!selected || !selected.element) return false;
+          Object.values(modalContents).forEach((config4) => {
+            if (!config4.element) return;
+            const isActive = config4 === selected;
+            config4.element.hidden = !isActive;
+            config4.element.inert = !isActive;
+            config4.element.setAttribute(
+              "aria-hidden",
+              String(!isActive)
+            );
+          });
+          activeContent = selected;
+          modal.setAttribute("aria-label", selected.label);
+          return true;
+        }
         function lockScroll() {
+          if (isScrollLocked) return;
+          isScrollLocked = true;
           disableLenis();
           document.body.dataset.previousOverflow = document.body.style.overflow;
           document.body.style.overflow = "hidden";
         }
         function unlockScroll() {
+          if (!isScrollLocked) return;
+          isScrollLocked = false;
           enableLenis();
           document.body.style.overflow = document.body.dataset.previousOverflow || "";
           delete document.body.dataset.previousOverflow;
@@ -64595,49 +64666,65 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
             modal.querySelectorAll(
               'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
             )
-          ).filter((element) => element.offsetParent !== null);
+          ).filter((element) => {
+            return element.getClientRects().length > 0 && !element.closest("[hidden]") && !element.closest("[inert]") && !element.disabled;
+          });
         }
         function trapFocus(event) {
           if (event.key !== "Tab") return;
           const focusable = getFocusableElements();
-          if (!focusable.length) return;
+          if (!focusable.length) {
+            event.preventDefault();
+            container.focus();
+            return;
+          }
           const first = focusable[0];
           const last = focusable[focusable.length - 1];
-          if (event.shiftKey && document.activeElement === first) {
+          if (!modal.contains(document.activeElement)) {
+            event.preventDefault();
+            (event.shiftKey ? last : first).focus();
+            return;
+          }
+          if (event.shiftKey && (document.activeElement === first || !focusable.includes(document.activeElement))) {
             event.preventDefault();
             last.focus();
-          } else if (!event.shiftKey && document.activeElement === last) {
+          } else if (!event.shiftKey && (document.activeElement === last || !focusable.includes(document.activeElement))) {
             event.preventDefault();
             first.focus();
           }
         }
         function handleKeydown(event) {
           if (event.key === "Escape") {
+            event.preventDefault();
             closeModal();
             return;
           }
           trapFocus(event);
         }
-        function openModal(trigger) {
-          if (isOpen || isClosing) return;
-          isOpen = true;
-          lastFocused = trigger || document.activeElement;
+        function openModal(type, trigger) {
+          const selected = modalContents[type];
+          if (!selected || !selected.element) return;
+          if (isOpen && !isClosing) {
+            showContent(type);
+            closeBtn.focus();
+            return;
+          }
           if (activeTimeline) {
             activeTimeline.kill();
+            activeTimeline = null;
           }
+          if (!isOpen) {
+            isOpen = true;
+            lastFocused = trigger || document.activeElement;
+            lockScroll();
+          }
+          isClosing = false;
+          showContent(type);
           modal.setAttribute("aria-hidden", "false");
-          lockScroll();
           document.addEventListener("keydown", handleKeydown);
           gsapWithCSS.set(modal, {
             autoAlpha: 1,
             pointerEvents: "auto"
-          });
-          gsapWithCSS.set(overlay, {
-            autoAlpha: 0
-          });
-          gsapWithCSS.set(container, {
-            x: getHiddenPosition(),
-            autoAlpha: 0
           });
           activeTimeline = gsapWithCSS.timeline();
           activeTimeline.to(overlay, {
@@ -64659,12 +64746,20 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           document.removeEventListener("keydown", handleKeydown);
           if (activeTimeline) {
             activeTimeline.kill();
+            activeTimeline = null;
           }
           activeTimeline = gsapWithCSS.timeline({
             onComplete: () => {
               isOpen = false;
               isClosing = false;
               modal.setAttribute("aria-hidden", "true");
+              Object.values(modalContents).forEach((config4) => {
+                if (!config4.element) return;
+                config4.element.hidden = true;
+                config4.element.inert = true;
+                config4.element.setAttribute("aria-hidden", "true");
+              });
+              activeContent = null;
               unlockScroll();
               gsapWithCSS.set(container, {
                 x: getHiddenPosition(),
@@ -64680,6 +64775,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
               if (lastFocused && lastFocused.isConnected) {
                 lastFocused.focus();
               }
+              lastFocused = null;
             }
           });
           activeTimeline.to(container, {
@@ -64695,13 +64791,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
           }, 0.1);
         }
         document.addEventListener("click", (event) => {
-          const trigger = event.target.closest(
-            "[data-modal='contact']"
-          );
+          const trigger = event.target.closest("[data-modal]");
           if (trigger) {
-            event.preventDefault();
-            openModal(trigger);
-            return;
+            const type = trigger.dataset.modal;
+            if (modalContents[type]) {
+              event.preventDefault();
+              openModal(type, trigger);
+              return;
+            }
           }
           if (isOpen && !isClosing && !container.contains(event.target)) {
             closeModal();
@@ -64711,7 +64808,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       }
       function initContactModule() {
         initContactModal();
-        initContactForm();
+        initForms();
       }
       if (document.readyState === "loading") {
         document.addEventListener(
