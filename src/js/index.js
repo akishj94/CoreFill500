@@ -5,7 +5,7 @@ import { interactiveModel } from './model.js';
 import { setInitialStates, initScrollAnimations } from './animations';
 import "./contact-form.js";
 gsap.registerPlugin(ScrollTrigger);
-// ScrollTrigger.config({ ignoreMobileResize: true })
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 import Swiper from 'swiper';
 import { EffectFade, Autoplay, Navigation } from 'swiper/modules';
@@ -252,7 +252,9 @@ function initImageSequence() {
     if (!canvas) return;
 
         const context = canvas.getContext("2d");
-    const frameCount = 192;
+    const isMobile = window.matchMedia("(max-width: 767px)").matches;
+    const step = isMobile ? 2 : 1; // every other frame on mobile
+    const frameCount = 192 / step;
     const playhead = { frame: 0 };
     let drawn = -1; // last frame drawn
 
@@ -274,7 +276,7 @@ function initImageSequence() {
 
     const images = Array.from({ length: frameCount }, (_, i) => {
         const img = new Image();
-        img.src = `assets/sequence/frame_${String(i + 1).padStart(4, "0")}.jpg`;
+        img.src = `assets/sequence/frame_${String(i * step + 1).padStart(4, "0")}.jpg`;
         return img;
     });
 
@@ -282,7 +284,7 @@ function initImageSequence() {
     gsap.ticker.add(render);
 
     new ResizeObserver(() => {
-        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const ratio = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
         canvas.width = Math.round(canvas.clientWidth * ratio);
         canvas.height = Math.round(canvas.clientHeight * ratio);
         drawn = -1; // resizing clears the canvas, so force a redraw

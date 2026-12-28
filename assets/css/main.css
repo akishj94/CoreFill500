@@ -284,6 +284,9 @@
   .z-\[99\] {
     z-index: 99;
   }
+  .order-3 {
+    order: 3;
+  }
   .col-span-full {
     grid-column: 1 / -1;
   }
@@ -1047,12 +1050,6 @@
   .text-xl {
     font-size: var(--text-xl);
     line-height: var(--tw-leading, var(--text-xl--line-height));
-  }
-  .\!text-\[14px\] {
-    font-size: 14px !important;
-  }
-  .text-\[14px\] {
-    font-size: 14px;
   }
   .text-\[clamp\(1\.25rem\,calc\(1\.25rem\+4\*\(100vw-375px\)\/1065\)\,1\.5rem\)\] {
     font-size: clamp(1.25rem, calc(1.25rem + 4 * (100vw - 375px) / 1065), 1.5rem);

@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { gsap } from 'gsap';
 
 /**
@@ -43,7 +44,7 @@ export function interactiveModel(options = {}) {
   const {
     canvasSelector = '#interactive-model',
     sectionSelector = '.interactive_media_sec',
-    modelUrl = './assets/models/foam_wall_interactive.glb',
+    modelUrl = './assets/models/foam_wall_interactive.glb?v=2',
 
     freeFormView = false,
 
@@ -58,7 +59,10 @@ export function interactiveModel(options = {}) {
     cameraDistanceMultiplier = 0.62,
 
     // Individual hotspot zoom distances
-    hotspotZoomDistances = [1.2, 0.9, 0.9],
+    hotspotZoomDistances = [0.16, 0.9, 0.9],
+
+    // Camera elevation per hotspot, to look down into the cavity
+    hotspotElevations = [70, 40, 40],
 
     // Free-form camera restrictions
     minPolarAngle = 48,
@@ -109,15 +113,16 @@ export function interactiveModel(options = {}) {
   // Renderer
   // --------------------------------------------------
 
+  const isMobile = window.matchMedia('(max-width: 767px)').matches;
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: true,
-    powerPreference: 'high-performance',
+    antialias: !isMobile,
   });
 
   renderer.setPixelRatio(
-    Math.min(window.devicePixelRatio || 1, 2)
+    Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2)
   );
 
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -197,6 +202,7 @@ export function interactiveModel(options = {}) {
   const pointer = new THREE.Vector2();
 
   const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
 
   const hotspots = [];
   const hitTargets = [];
@@ -235,6 +241,8 @@ export function interactiveModel(options = {}) {
 
   let loadFailed = false;
   let resizeObserver = null;
+  let loadObserver = null;
+  let renderObserver = null;
   let destroyed = false;
 
   // --------------------------------------------------
@@ -260,6 +268,7 @@ export function interactiveModel(options = {}) {
       depthWrite: false,
       side: THREE.DoubleSide,
       toneMapped: false,
+      depthTest: false,
     });
 
     const dotMaterial = new THREE.MeshBasicMaterial({
@@ -267,6 +276,7 @@ export function interactiveModel(options = {}) {
       depthWrite: false,
       side: THREE.DoubleSide,
       toneMapped: false,
+      depthTest: false,
     });
 
     // Expanding pulse.
@@ -412,13 +422,13 @@ export function interactiveModel(options = {}) {
     ) * cameraDistanceMultiplier;
   }
 
-  function getInitialDirection() {
+  function getInitialDirection(elevationDeg = cameraElevation) {
     const azimuth = THREE.MathUtils.degToRad(
       cameraAzimuth
     );
 
     const elevation = THREE.MathUtils.degToRad(
-      cameraElevation
+      elevationDeg
     );
 
     return new THREE.Vector3(
@@ -567,11 +577,7 @@ export function interactiveModel(options = {}) {
 
     const focus = hotspot.position.clone();
 
-    // Maintain current viewing direction.
-    const direction = camera.position
-      .clone()
-      .sub(controls.target)
-      .normalize();
+    const direction = getInitialDirection(hotspotElevations[index]);
 
     const zoomDistance =
       hotspotZoomDistances[index] || 2.1;
@@ -580,7 +586,9 @@ export function interactiveModel(options = {}) {
       .clone()
       .add(direction.multiplyScalar(zoomDistance));
 
+    // Hide the close-up marker so it doesn't cover the foam.
     hotspots.forEach((marker, i) => {
+      marker.visible = !(i === 0 && index === 0);
       marker.children[1].material.color.setHex(
         i === index ? 0x780018 : pulseColor
       );
@@ -589,7 +597,7 @@ export function interactiveModel(options = {}) {
     tweenCamera(
       destination,
       focus,
-      0.95
+      index === 0 ? 1.6 : 0.95
     );
   }
 
@@ -605,6 +613,7 @@ export function interactiveModel(options = {}) {
     setContentState(-1);
 
     hotspots.forEach((marker) => {
+      marker.visible = true;
       marker.children[1].material.color.setHex(
         pulseColor
       );
@@ -685,6 +694,10 @@ export function interactiveModel(options = {}) {
     controls.enableRotate = freeFormEnabled;
     controls.enableZoom = freeFormEnabled;
     controls.enablePan = freeFormEnabled;
+
+    // OrbitControls sets touch-action: none on the canvas, which blocks
+    // page scrolling on touch even while the controls are disabled.
+    canvas.style.touchAction = freeFormEnabled ? 'none' : '';
 
     if (freeFormEnabled) {
       controls.minDistance = Math.max(
@@ -801,7 +814,7 @@ function onOutsideClick(event) {
   // Load GLB
   // --------------------------------------------------
 
-  loader.load(
+  const loadModel = () => loader.load(
     modelUrl,
 
     (gltf) => {
@@ -889,6 +902,19 @@ function onOutsideClick(event) {
     }
   );
 
+  // Download and parse only when the section is about one screen away.
+  loadObserver = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+
+      loadObserver.disconnect();
+      loadModel();
+    },
+    { rootMargin: '100% 0px' }
+  );
+
+  loadObserver.observe(canvas);
+
   // --------------------------------------------------
   // Resize observer
   // --------------------------------------------------
@@ -901,17 +927,11 @@ function onOutsideClick(event) {
 
   resizeObserver.observe(canvas);
 
-  window.addEventListener(
-    'resize',
-    resize,
-    { passive: true }
-  );
-
   // --------------------------------------------------
   // Render loop
   // --------------------------------------------------
 
-  renderer.setAnimationLoop(() => {
+  const render = () => {
     if (destroyed) return;
 
     if (
@@ -940,7 +960,14 @@ function onOutsideClick(event) {
   });
 
   renderer.render(scene, camera);
+  };
+
+  // Render only while the canvas is on screen.
+  renderObserver = new IntersectionObserver(([entry]) => {
+    renderer.setAnimationLoop(entry.isIntersecting ? render : null);
   });
+
+  renderObserver.observe(canvas);
 
   // --------------------------------------------------
   // Cleanup
@@ -954,8 +981,8 @@ function onOutsideClick(event) {
     renderer.setAnimationLoop(null);
 
     resizeObserver?.disconnect();
-
-    window.removeEventListener('resize', resize);
+    loadObserver?.disconnect();
+    renderObserver?.disconnect();
 
     canvas.removeEventListener(
       'click',
@@ -1004,6 +1031,7 @@ function onOutsideClick(event) {
           : [object.material];
 
         materials.forEach((material) => {
+          material?.map?.dispose();
           material?.dispose();
         });
       });
