@@ -64,8 +64,7 @@ export function interactiveModel(options = {}) {
     // Camera elevation per hotspot, to look down into the cavity
     hotspotElevations = { 1: 70, 2: 40, 3: 40 },
 
-    // Marker size multiplier on small screens
-    mobileHotspotScale = 1.8,
+    hotspotRadius = 27,
 
     // Free-form camera restrictions
     minPolarAngle = 48,
@@ -921,24 +920,21 @@ function onOutsideClick(event) {
       controls.update();
     }
 
-    // Keep hotspots facing the camera at a consistent screen size.
-  hotspots.forEach((marker) => {
-    marker.quaternion.copy(camera.quaternion);
+  // Keep hotspots facing the camera at a fixed pixel size.
+    const pixelToWorld =
+      (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) /
+      Math.max(canvas.clientHeight, 1);
 
-    const distance = camera.position.distanceTo(
-      marker.position
-    );
+    hotspots.forEach((marker) => {
+      marker.quaternion.copy(camera.quaternion);
 
-    const baseDistance = baseCameraPosition.distanceTo(
-      baseTarget
-    );
+      const distance = camera.position.distanceTo(marker.position);
 
-    const scale =
-      (distance / baseDistance) *
-      (isMobile ? mobileHotspotScale : 1);
-
-    marker.scale.setScalar(scale);
-  });
+      // 0.058 is the pulse geometry radius.
+      marker.scale.setScalar(
+        (hotspotRadius * pixelToWorld * distance) / 0.058
+      );
+    });
 
   renderer.render(scene, camera);
   };

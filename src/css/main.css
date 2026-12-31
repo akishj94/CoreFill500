@@ -206,8 +206,11 @@ button {
   }
 }
 
-.aia_spec .swiper-slide {
+.aia_spec .swiper-slide, .complianceSwiper .swiper-slide {
     width: auto;
+}
+.complianceSwiper .swiper-slide {
+  height: auto;
 }
 .aia_card{
     border-radius: 0.625rem;
@@ -234,6 +237,47 @@ button {
 
 #site-modal .modalContainer {
     will-change: transform, opacity;
+}
+/* Pagination wrapper */
+.complianceSwiper .swiper-pagination, .supportedSystemsSwiper .swiper-pagination {
+    position: relative;
+    margin-top: max(24px, 3vw);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    top: 0px !important;
+}
+
+/* Default bullets */
+.complianceSwiper .swiper-pagination-bullet, .supportedSystemsSwiper .swiper-pagination-bullet {
+    /* width: 12px;
+    height: 12px; */
+    background: #BDBDBD;
+    opacity: 1;
+    border-radius: 50px;
+    margin: 0 !important;
+    transition: all 0.3s ease;
+    aspect-ratio: 1;
+}
+.supportedSystemsSwiper .swiper-pagination-bullet{
+  background: rgb(211, 211, 211);
+}
+.supportedSystemsSwiper .swiper-pagination-bullet-active{
+  background: #FFF;
+}
+/* Active bullet */
+.complianceSwiper .swiper-pagination-bullet-active {
+    background: #830018;
+}
+.supportedSystemsSwiper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.supportedSystemsSwiper .swiper-slide {
+    width: auto;
+    height: auto;
 }
 /* 
 

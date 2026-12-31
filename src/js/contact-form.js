@@ -439,81 +439,81 @@ function initForms() {
      CONTACT FORM SCHEMA
   ========================================= */
 
-  const contactSchema = z.object({
+ const contactSchema = z.object({
 
-    name: z.string()
-      .trim()
-      .min(2, "Please enter at least 2 characters.")
-      .max(100, "Name is too long."),
+  businessName: z.string()
+    .trim()
+    .min(2, "Please enter at least 2 characters.")
+    .max(100, "Business name is too long."),
 
-    contactName: z.string()
-      .trim()
-      .min(2, "Please enter your name.")
-      .max(100, "The name is too long."),
+  yourName: z.string()
+    .trim()
+    .min(2, "Please enter your name.")
+    .max(100, "The name is too long."),
 
-    phone: z.string()
-      .trim()
-      .min(7, "Please enter a valid phone number.")
-      .max(20, "Phone number is too long.")
-      .regex(
-        /^\+?[0-9\s().-]+$/,
-        "Please enter a valid phone number."
-      ),
+  phone: z.string()
+    .trim()
+    .min(7, "Please enter a valid phone number.")
+    .max(20, "Phone number is too long.")
+    .regex(
+      /^\+?[0-9\s().-]+$/,
+      "Please enter a valid phone number."
+    ),
 
-    email: z.string()
-      .trim()
-      .email("Please enter a valid email address.")
-      .max(254, "Email address is too long."),
+  email: z.string()
+    .trim()
+    .email("Please enter a valid email address.")
+    .max(254, "Email address is too long."),
 
-    message: z.string()
-      .trim()
-      .min(10, "Message must contain at least 10 characters.")
-      .max(2000, "Message cannot exceed 2000 characters."),
+  message: z.string()
+    .trim()
+    .min(10, "Message must contain at least 10 characters.")
+    .max(2000, "Message cannot exceed 2000 characters."),
 
-    consent: z.boolean()
-      .refine(value => value === true, {
-        message: "Please accept the consent to continue."
-      })
+  consent: z.boolean()
+    .refine(value => value === true, {
+      message: "Please accept the consent to continue."
+    })
 
-  });
+});
 
 
   /* =========================================
      INSTALLER FORM SCHEMA
   ========================================= */
 
-  const installerSchema = z.object({
+const installerSchema = z.object({
 
-    contactName: z.string()
-      .trim()
-      .min(2, "Please enter your name.")
-      .max(100, "The name is too long."),
+  yourName: z.string()
+    .trim()
+    .min(2, "Please enter your name.")
+    .max(100, "The name is too long."),
 
-    phone: z.string()
-      .trim()
-      .min(7, "Please enter a valid phone number.")
-      .max(20, "Phone number is too long.")
-      .regex(
-        /^\+?[0-9\s().-]+$/,
-        "Please enter a valid phone number."
-      ),
+  phone: z.string()
+    .trim()
+    .min(7, "Please enter a valid phone number.")
+    .max(20, "Phone number is too long.")
+    .regex(
+      /^\+?[0-9\s().-]+$/,
+      "Please enter a valid phone number."
+    ),
 
-    email: z.string()
-      .trim()
-      .email("Please enter a valid email address.")
-      .max(254, "Email address is too long."),
+  email: z.string()
+    .trim()
+    .email("Please enter a valid email address.")
+    .max(254, "Email address is too long."),
 
-    message: z.string()
-      .trim()
-      .min(10, "Please tell us a little more about yourself.")
-      .max(2000, "Message cannot exceed 2000 characters."),
+  message: z.string()
+    .trim()
+    .min(10, "Please tell us a little more about yourself.")
+    .max(2000, "Message cannot exceed 2000 characters."),
 
-    consent: z.boolean()
-      .refine(value => value === true, {
-        message: "Please accept the consent to continue."
-      })
+  consent: z.boolean()
+    .refine(value => value === true, {
+      message: "Please accept the consent to continue."
+    })
 
-  });
+});
 
 
   /* =========================================

@@ -26,7 +26,7 @@
       <!-- Logo -->
       <div class="relative z-[30] block w-[clamp(10.3125rem,calc(10.3125rem+48*(100vw-375px)/1065),13.3125rem)]">
 
-        <a href="#welcome" aria-label="Core-Fill 500 Home">
+        <a href="/" aria-label="Core-Fill 500 Home">
           <img
             src="./assets/images/corefill_branding.svg"
             alt="Core-Fill 500"
@@ -187,15 +187,15 @@
         </p>
       </div>
 
-      <div class="fade-up-group mt-[2.875rem] flex flex-wrap justify-center gap-[0.9375rem]">       
-        <button type="button" class="fade-up-item group inline-flex items-center justify-center overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white transition-colors duration-300 ease-in-out hover:bg-[#8F1626]" data-modal="contact">
+      <div class="fade-up mt-[2.875rem] flex flex-wrap justify-center gap-[0.9375rem]">       
+        <button type="button" class="group inline-flex items-center justify-center overflow-hidden rounded-[0.625rem] bg-[#AA1A2D] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white transition-colors duration-300 ease-in-out hover:bg-[#8F1626]" data-modal="contact">
             <span class="hover_wrap overflow-clip flex">
                 <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
                 Get Product Installed
               </span>
             </span>            
         </button>
-        <a href="#specifications" class="fade-up-item group inline-flex items-center justify-center rounded-[0.625rem] bg-[#9B9B9B] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white hover:bg-[#808080] transition-all duration-300 ease-in-out">
+        <a href="#specifications" class="group inline-flex items-center justify-center rounded-[0.625rem] bg-[#9B9B9B] px-[clamp(1.125rem,calc(1.125rem+6*(100vw-375px)/1065),1.5rem)] py-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] text-white hover:bg-[#808080] transition-all duration-300 ease-in-out">
           <span class="hover_wrap overflow-clip flex">
               <span class="block text-shadow-[0_1.8em_currentColor] transition-transform duration-300 ease-in-out group-hover:-translate-y-[1.8em]">
               Product Specifications
@@ -315,52 +315,29 @@
     <div class="grid min-h-screen grid-cols-1 lg:grid-cols-2">
       <div class="relative flex items-center justify-center overflow-hidden">
         <div class="media_block relative h-full h-[min(78vh,760px)] min-h-[420px] w-full overflow-hidden">
-  <canvas
-    id="interactive-model"
-    class="absolute inset-0 z-0 block h-full w-full"
-  ></canvas>
+          <canvas
+            id="interactive-model"
+            class="absolute inset-0 z-0 block h-full w-full"
+          ></canvas>
           <span
-        class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
-        data-hotspot="1"
-      >
-        Millions of sealed air pockets. That's where the R-value lives.
-      </span>
-
-      <span
-        class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
-        data-hotspot="2"
-      >
-        Flows around conduit, wire, and debris
-      </span>
-
-      <span
-        class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
-        data-hotspot="3"
-      >
-        Sets in 10 to 60 seconds. Zero expansion pressure
-      </span>
-  <!-- <span
-    class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 hidden -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-white"
-    data-target="1"
-  >
-    Flows around conduit, wire, and debris
-    
-  </span>
-
-  <span
-    class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 hidden -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-white"
-    data-target="2"
-  >
-    Sets in 10 to 60 seconds. Zero expansion pressure
-  </span>
-
-  <span
-    class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 hidden -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-white"
-    data-target="3"
-  >
-    Millions of sealed air pockets. That's where the R-value lives.
-  </span> -->
-</div>
+            class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
+            data-hotspot="1"
+          >
+            Millions of sealed air pockets. That's where the R-value lives.
+          </span>
+          <span
+            class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
+            data-hotspot="2"
+          >
+            Flows around conduit, wire, and debris
+          </span>
+          <span
+            class="media__overlay pointer-events-none absolute bottom-[30px] left-1/2 z-10 w-max max-w-[calc(100%-30px)] -translate-x-1/2 rounded-[0.625rem] bg-[#970721] p-[10px] text-center text-white opacity-0 lg:hidden"
+            data-hotspot="3"
+          >
+            Sets in 10 to 60 seconds. Zero expansion pressure
+          </span>  
+        </div>
       </div>
 
       <div class="bg-[#EBEBEB] py-[clamp(3.375rem,calc(3.375rem+28*(100vw-375px)/1065),5.125rem)] pt-[clamp(4.5rem,calc(4.5rem+30*(100vw-375px)/1065),6.375rem)]">
@@ -526,196 +503,191 @@
         <div class="bordered_separator" data-border="primary"></div>
         <p class="md:max-w-[80%] mask-up text-[clamp(1.375rem,calc(1.375rem+8*(100vw-768px)/600),1.875rem)] font-normal">Core-Fill 500 has been in commercial specifications for over 40 years. The documents below are formatted for direct inclusion in your project submittals and CSI-format specs.</p>
       </div>      
-<div class="dwnld_table fade-up-group mt-16 grid">
+      <div class="dwnld_table fade-up-group mt-16 grid">
+        <!-- Row 01 -->
+        <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
 
-  <!-- Row 01 -->
-  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+            <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+              (01)
+            </div>
+            <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+              AIA Master Specification (CSI format, long form)
+            </div>
+          </div>
 
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
-      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
-        (01)
-      </div>
-      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
-        AIA Master Specification (CSI format, long form)
-      </div>
-    </div>
+          <div class="flex shrink-0 items-center gap-6">
+            <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+              .doc
+            </div>
+            <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+                <g fill="currentColor">
+                  <circle cx="26" cy="10" r="1"/>
+                  <circle cx="21" cy="10" r="1"/>
+                  <circle cx="21" cy="5" r="1"/>
+                  <circle cx="16" cy="1" r="1"/>
+                  <circle cx="16" cy="19" r="1"/>
+                  <circle cx="21" cy="15" r="1"/>
+                  <circle cx="16" cy="10" r="1"/>
+                  <circle cx="11" cy="10" r="1"/>
+                  <circle cx="6" cy="10" r="1"/>
+                  <circle cx="1" cy="10" r="1"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </a>
 
-    <div class="flex shrink-0 items-center gap-6">
-      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
-        .doc
-      </div>
-      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-          <g fill="currentColor">
-            <circle cx="26" cy="10" r="1"/>
-            <circle cx="21" cy="10" r="1"/>
-            <circle cx="21" cy="5" r="1"/>
-            <circle cx="16" cy="1" r="1"/>
-            <circle cx="16" cy="19" r="1"/>
-            <circle cx="21" cy="15" r="1"/>
-            <circle cx="16" cy="10" r="1"/>
-            <circle cx="11" cy="10" r="1"/>
-            <circle cx="6" cy="10" r="1"/>
-            <circle cx="1" cy="10" r="1"/>
-          </g>
-        </svg>
-      </div>
-    </div>
+        <!-- Row 02 -->
+        <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
 
-  </a>
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+            <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+              (02)
+            </div>
+            <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+              Technical Data Sheet - Commercial
+            </div>
+          </div>
 
-  <!-- Row 02 -->
-  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+          <div class="flex shrink-0 items-center gap-6">
+            <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+              .pdf
+            </div>
+            <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+                <g fill="currentColor">
+                  <circle cx="26" cy="10" r="1"/>
+                  <circle cx="21" cy="10" r="1"/>
+                  <circle cx="21" cy="5" r="1"/>
+                  <circle cx="16" cy="1" r="1"/>
+                  <circle cx="16" cy="19" r="1"/>
+                  <circle cx="21" cy="15" r="1"/>
+                  <circle cx="16" cy="10" r="1"/>
+                  <circle cx="11" cy="10" r="1"/>
+                  <circle cx="6" cy="10" r="1"/>
+                  <circle cx="1" cy="10" r="1"/>
+                </g>
+              </svg>
+            </div>
+          </div>
 
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
-      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
-        (02)
-      </div>
-      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
-        Technical Data Sheet - Commercial
-      </div>
-    </div>
+        </a>
 
-    <div class="flex shrink-0 items-center gap-6">
-      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
-        .pdf
-      </div>
-      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-          <g fill="currentColor">
-            <circle cx="26" cy="10" r="1"/>
-            <circle cx="21" cy="10" r="1"/>
-            <circle cx="21" cy="5" r="1"/>
-            <circle cx="16" cy="1" r="1"/>
-            <circle cx="16" cy="19" r="1"/>
-            <circle cx="21" cy="15" r="1"/>
-            <circle cx="16" cy="10" r="1"/>
-            <circle cx="11" cy="10" r="1"/>
-            <circle cx="6" cy="10" r="1"/>
-            <circle cx="1" cy="10" r="1"/>
-          </g>
-        </svg>
-      </div>
-    </div>
+        <!-- Row 03 -->
+        <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
 
-  </a>
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+            <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+              (03)
+            </div>
+            <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+              Technical Data Sheet - Residential
+            </div>
+          </div>
 
-  <!-- Row 03 -->
-  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+          <div class="flex shrink-0 items-center gap-6">
+            <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+              .pdf
+            </div>
+            <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+                <g fill="currentColor">
+                  <circle cx="26" cy="10" r="1"/>
+                  <circle cx="21" cy="10" r="1"/>
+                  <circle cx="21" cy="5" r="1"/>
+                  <circle cx="16" cy="1" r="1"/>
+                  <circle cx="16" cy="19" r="1"/>
+                  <circle cx="21" cy="15" r="1"/>
+                  <circle cx="16" cy="10" r="1"/>
+                  <circle cx="11" cy="10" r="1"/>
+                  <circle cx="6" cy="10" r="1"/>
+                  <circle cx="1" cy="10" r="1"/>
+                </g>
+              </svg>
+            </div>
+          </div>
 
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
-      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
-        (03)
-      </div>
-      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
-        Technical Data Sheet - Residential
-      </div>
-    </div>
+        </a>
 
-    <div class="flex shrink-0 items-center gap-6">
-      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
-        .pdf
-      </div>
-      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-          <g fill="currentColor">
-            <circle cx="26" cy="10" r="1"/>
-            <circle cx="21" cy="10" r="1"/>
-            <circle cx="21" cy="5" r="1"/>
-            <circle cx="16" cy="1" r="1"/>
-            <circle cx="16" cy="19" r="1"/>
-            <circle cx="21" cy="15" r="1"/>
-            <circle cx="16" cy="10" r="1"/>
-            <circle cx="11" cy="10" r="1"/>
-            <circle cx="6" cy="10" r="1"/>
-            <circle cx="1" cy="10" r="1"/>
-          </g>
-        </svg>
-      </div>
-    </div>
+        <!-- Row 04 -->
+        <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
 
-  </a>
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+            <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+              (04)
+            </div>
+            <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+              Product Brochure
+            </div>
+          </div>
 
-  <!-- Row 04 -->
-  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+          <div class="flex shrink-0 items-center gap-6">
+            <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+              .pdf
+            </div>
+            <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+                <g fill="currentColor">
+                  <circle cx="26" cy="10" r="1"/>
+                  <circle cx="21" cy="10" r="1"/>
+                  <circle cx="21" cy="5" r="1"/>
+                  <circle cx="16" cy="1" r="1"/>
+                  <circle cx="16" cy="19" r="1"/>
+                  <circle cx="21" cy="15" r="1"/>
+                  <circle cx="16" cy="10" r="1"/>
+                  <circle cx="11" cy="10" r="1"/>
+                  <circle cx="6" cy="10" r="1"/>
+                  <circle cx="1" cy="10" r="1"/>
+                </g>
+              </svg>
+            </div>
+          </div>
 
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
-      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
-        (04)
-      </div>
-      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
-        Product Brochure
-      </div>
-    </div>
+        </a>
 
-    <div class="flex shrink-0 items-center gap-6">
-      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
-        .pdf
-      </div>
-      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-          <g fill="currentColor">
-            <circle cx="26" cy="10" r="1"/>
-            <circle cx="21" cy="10" r="1"/>
-            <circle cx="21" cy="5" r="1"/>
-            <circle cx="16" cy="1" r="1"/>
-            <circle cx="16" cy="19" r="1"/>
-            <circle cx="21" cy="15" r="1"/>
-            <circle cx="16" cy="10" r="1"/>
-            <circle cx="11" cy="10" r="1"/>
-            <circle cx="6" cy="10" r="1"/>
-            <circle cx="1" cy="10" r="1"/>
-          </g>
-        </svg>
-      </div>
-    </div>
+        <!-- Row 05 -->
+        <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
 
-  </a>
+          <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
+            <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
+              (05)
+            </div>
+            <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
+              Material Safety Data Sheet (MSDS)
+            </div>
+          </div>
 
-  <!-- Row 05 -->
-  <a href="" class="table_row fade-up-item group relative isolate flex flex-wrap items-center justify-between gap-5 overflow-hidden border-b border-[#B1B1B1] px-[clamp(1rem,calc(-4.92958px+1rem+1.31455vw),1.875rem)] py-6 text-black transition-colors duration-[350ms] ease-in-out hover:border-[#AA1A2D] hover:text-white before:absolute before:bottom-0 before:left-0 before:-z-10 before:h-0 before:w-full before:bg-[#AA1A2D] before:transition-[height] before:duration-[350ms] before:ease-in-out hover:before:h-full">
+          <div class="flex shrink-0 items-center gap-6">
+            <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
+              .pdf
+            </div>
+            <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
+              <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+                <g fill="currentColor">
+                  <circle cx="26" cy="10" r="1"/>
+                  <circle cx="21" cy="10" r="1"/>
+                  <circle cx="21" cy="5" r="1"/>
+                  <circle cx="16" cy="1" r="1"/>
+                  <circle cx="16" cy="19" r="1"/>
+                  <circle cx="21" cy="15" r="1"/>
+                  <circle cx="16" cy="10" r="1"/>
+                  <circle cx="11" cy="10" r="1"/>
+                  <circle cx="6" cy="10" r="1"/>
+                  <circle cx="1" cy="10" r="1"/>
+                </g>
+              </svg>
+            </div>
+          </div>
 
-    <div class="flex min-w-0 flex-1 flex-wrap items-center gap-6">
-      <div class="shrink-0 pe-[clamp(0.9375rem,calc(0.9375rem+60*(100vw-375px)/1065),4.6875rem)] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)]">
-        (05)
-      </div>
-      <div class="min-w-0 flex-1 text-[clamp(1.375rem,calc(1.375rem+28*(100vw-768px)/600),3.125rem)]">
-        Material Safety Data Sheet (MSDS)
-      </div>
-    </div>
+        </a>
 
-    <div class="flex shrink-0 items-center gap-6">
-      <div class="shrink-0 uppercase text-[#797979] text-[clamp(1.125rem,calc(1.125rem+7*(100vw-768px)/600),1.5625rem)] transition-colors duration-[350ms] group-hover:text-white">
-        .pdf
-      </div>
-      <div class="w-[clamp(1.25rem,calc(1.25rem+7*(100vw-375px)/1065),1.6875rem)] shrink-0 rotate-90 text-[#AA1A2D] transition-colors duration-[350ms] group-hover:text-white">
-        <svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
-          <g fill="currentColor">
-            <circle cx="26" cy="10" r="1"/>
-            <circle cx="21" cy="10" r="1"/>
-            <circle cx="21" cy="5" r="1"/>
-            <circle cx="16" cy="1" r="1"/>
-            <circle cx="16" cy="19" r="1"/>
-            <circle cx="21" cy="15" r="1"/>
-            <circle cx="16" cy="10" r="1"/>
-            <circle cx="11" cy="10" r="1"/>
-            <circle cx="6" cy="10" r="1"/>
-            <circle cx="1" cy="10" r="1"/>
-          </g>
-        </svg>
-      </div>
-    </div>
-
-  </a>
-
-</div>
-
-
-      
+      </div>     
 
       <div class="complaince_code mt-20 text-center">
         <h6 class="fade-in mb-[clamp(1.5rem,calc(1.5rem+12*(100vw-375px)/1065),2.25rem)] text-[#830018] text-[clamp(1rem,1rem+6*(100vw-768px)/600,1.375rem)]">CODES &amp; STANDARDS COMPLIANCE</h6>
-        <div class="fade-up-group flex flex-wrap justify-center gap-4">
+        <!-- <div class="fade-up-group flex flex-wrap justify-center gap-4">
           <div class="complaince_col fade-up-item max-w-[22.5rem] bg-[#F5F5F5] p-7.5 px-9 rounded-2xl text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
             <h6 class="mb-3">ASTM E-84</h6>
             <span class="font-normal">Surface burning characteristics — Class A</span>
@@ -728,7 +700,40 @@
             <h6 class="mb-3">DOE / HUD / EPA</h6>
             <span class="font-normal">Federal energy and environmental standards</span>
           </div>
-        </div>
+        </div> -->
+        <div class="swiper complianceSwiper lg:max-w-[calc(22.5rem*3+72px)]">
+            <div class="swiper-wrapper">
+
+              <div class="swiper-slide">
+                <div class="complaince_col fade-up-item max-w-[22.5rem] bg-[#F5F5F5] p-7.5 px-9 rounded-2xl text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)] h-full">
+                  <h6 class="mb-3">ASTM E-84</h6>
+                  <span class="font-normal">Surface burning characteristics — Class A</span>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="complaince_col fade-up-item max-w-[22.5rem] bg-[#F5F5F5] p-7.5 px-9 rounded-2xl text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)] h-full">
+                  <h6 class="mb-3">BOCA / ICBO / SBBCI</h6>
+                  <span class="font-normal">All major model building code families</span>
+                </div>
+              </div>
+
+              <div class="swiper-slide">
+                <div class="complaince_col fade-up-item max-w-[22.5rem] bg-[#F5F5F5] p-7.5 px-9 rounded-2xl text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)] h-full">
+                  <h6 class="mb-3">DOE / HUD / EPA</h6>
+                  <span class="font-normal">Federal energy and environmental standards</span>
+                </div>
+              </div>
+              <div class="swiper-slide">
+                <div class="complaince_col fade-up-item max-w-[22.5rem] bg-[#F5F5F5] p-7.5 px-9 rounded-2xl text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)] h-full">
+                  <h6 class="mb-3">DOE / HUD / EPA</h6>
+                  <span class="font-normal">Federal energy and environmental standards</span>
+                </div>
+              </div>
+
+            </div>
+            <div class="swiper-pagination"></div>
+          </div>
       </div>
     </div>
   </section>
@@ -883,15 +888,59 @@
               <div class="slide_content font-normal">Single and multi-family masonry homes benefit from the same thermal and acoustic performance as commercial buildings — at a competitive cost.</div>
             </div>
           </div>
+          <div class="swiper-slide">
+            <div class="ws_slider_card grid gap-5.5">
+              <div class="slide_image rounded-[clamp(0.75rem,calc(0.75rem+4*(100vw-375px)/1065),1rem)] overflow-hidden"><img src="assets/images/SliderImg.png" alt="" class="w-full"></div>
+              <div class="slide_title text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">Residential CMU</div>
+              <div class="slide_content font-normal">Single and multi-family masonry homes benefit from the same thermal and acoustic performance as commercial buildings — at a competitive cost.</div>
+            </div>
+          </div>
 
         </div>
+        <div class="mx-auto w-full max-w-[var(--container-mobile)] md:max-w-[var(--container-tablet)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px]">
+          <div class="swiper-controls_wrapper flex justify-end gap-[6px] mt-12">
+          <button class="swiper-controls swiper-prev flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white rotate-180 hover:bg-[#8F1626] transition-all duration-300 ease-in-out">
+            <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+                  <g fill="currentColor">
+                    <circle cx="26" cy="10" r="1"></circle>
+                    <circle cx="21" cy="10" r="1"></circle>
+                    <circle cx="21" cy="5" r="1"></circle>
+                    <circle cx="16" cy="1" r="1"></circle>
+                    <circle cx="16" cy="19" r="1"></circle>
+                    <circle cx="21" cy="15" r="1"></circle>
+                    <circle cx="16" cy="10" r="1"></circle>
+                    <circle cx="11" cy="10" r="1"></circle>
+                    <circle cx="6" cy="10" r="1"></circle>
+                    <circle cx="1" cy="10" r="1"></circle>
+                  </g>
+                </svg></span>
+          </button>
+          <button class="swiper-controls swiper-next flex aspect-square w-[clamp(2.875rem,calc(2.875rem+6*(100vw-375px)/1065),3.25rem)] items-center justify-center rounded-[0.625rem] bg-[#AA1A2D] text-white hover:bg-[#8F1626] transition-all duration-300 ease-in-out">
+            <span aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="27" height="20" viewBox="0 0 27 20">
+                  <g fill="currentColor">
+                    <circle cx="26" cy="10" r="1"></circle>
+                    <circle cx="21" cy="10" r="1"></circle>
+                    <circle cx="21" cy="5" r="1"></circle>
+                    <circle cx="16" cy="1" r="1"></circle>
+                    <circle cx="16" cy="19" r="1"></circle>
+                    <circle cx="21" cy="15" r="1"></circle>
+                    <circle cx="16" cy="10" r="1"></circle>
+                    <circle cx="11" cy="10" r="1"></circle>
+                    <circle cx="6" cy="10" r="1"></circle>
+                    <circle cx="1" cy="10" r="1"></circle>
+                  </g>
+                </svg></span>
+          </button>
+        </div>
+        </div>
+        
       </div>
     </div>
 
     <div class="mx-auto mt-[clamp(4rem,calc(4rem+38*(100vw-375px)/1065),6.375rem)] w-full max-w-[calc(100%-30px)] lg:max-w-[1400px] lg:px-[60px] min-[1440px]:max-w-[1960px] min-[1440px]:px-[110px]">
       <div class="content-block-2 text-center">
         <h6 class="mb-8 text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)] uppercase text-white">WALL SYSTEM TYPES SUPPORTED</h6>
-        <ul class="supported_systems_li flex list-none flex-wrap justify-center gap-2 p-0 text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
+        <!-- <ul class="supported_systems_li flex list-none flex-wrap justify-center gap-2 p-0 text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
           <li class="bg-[#830018] rounded-[0.625rem] 
               py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)]
               px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white">Concrete masonry unit (CMU)</li>
@@ -907,7 +956,54 @@
           <li class="bg-[#830018] rounded-[0.625rem] 
               py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)]
               px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white">Block + brick composite</li>
-                      </ul>
+        </ul> -->
+        <div class="swiper supportedSystemsSwiper">
+          <div class="swiper-wrapper !w-[fit-content] mx-auto">
+
+            <div class="swiper-slide">
+              <div class="supported_systems_li bg-[#830018] rounded-[0.625rem] py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
+                Concrete masonry unit (CMU)
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="supported_systems_li bg-[#830018] rounded-[0.625rem] py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
+                Brick cavity wall
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="supported_systems_li bg-[#830018] rounded-[0.625rem] py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
+                Precast hollow-core panels
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="supported_systems_li bg-[#830018] rounded-[0.625rem] py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
+                Retrofit existing masonry
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="supported_systems_li bg-[#830018] rounded-[0.625rem] py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
+                Block + brick composite
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="supported_systems_li bg-[#830018] rounded-[0.625rem] py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
+                Block + brick composite
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="supported_systems_li bg-[#830018] rounded-[0.625rem] py-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] px-[clamp(1.25rem,calc(1.25rem+6*(100vw-375px)/1065),1.625rem)] text-white text-[clamp(1rem,calc(1rem+6*(100vw-768px)/600),1.375rem)]">
+                Block + brick composite
+              </div>
+            </div>
+
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      
       </div>
     </div>
   </section>
@@ -945,7 +1041,7 @@
     <div class="footerNavigation flex flex-wrap items-start gap-12 pb-[clamp(6.25rem,calc(6.25rem+56*(100vw-375px)/1065),9.75rem)] pt-[clamp(1.5rem,calc(1.5rem+11*(100vw-375px)/1065),2.1875rem)] md:justify-between">
       <div class="footerNav flex flex-wrap items-start gap-10 md:ml-auto">
         <div class="flex flex-col gap-3">
-          <div class="text-[clamp(1.25rem,calc(1.25rem+4*(100vw-375px)/1065),1.5rem)] text-[#830018]">Contact</div>
+          <div class="text-[clamp(1.1rem,calc(1.25rem+4*(100vw-375px)/1065),1.5rem)] text-[#830018]">Contact</div>
           <ul class="grid list-none gap-3 p-0">
             <li><a href="mailto:info@corefill500.com" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">info@corefill500.com</a></li>
             <li><a href="tel:+16759875564" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">+1 675 987 5564</a></li>
@@ -954,7 +1050,7 @@
         </div>
 
         <div class="flex flex-col gap-3">
-          <div class="text-[clamp(1.25rem,calc(1.25rem+4*(100vw-375px)/1065),1.5rem)] text-[#830018]">Downloads</div>
+          <div class="text-[clamp(1.1rem,calc(1.25rem+4*(100vw-375px)/1065),1.5rem)] text-[#830018]">Downloads</div>
           <ul class="grid list-none gap-3 p-0">
             <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">AIA Master Specification (CSI format, long form)</a></li>
             <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Technical Data Sheet - Commercial</a></li>
@@ -979,9 +1075,8 @@
 
         <div class="footerLegalMenu">
           <ul class="flex list-none flex-col gap-y-[10px] p-0 min-[480px]:flex-row min-[480px]:gap-x-[clamp(20px,2.9166666667vw,3.5rem)]">
-            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Privacy Policy</a></li>
-            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">General Information</a></li>
-            <li><a href="#" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Cookie Policy</a></li>
+            <li><a href="/privacy-policy.html" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Privacy Policy</a></li>
+            <li><a href="/cookie-policy.html" class="transition-colors duration-300 ease-in-out hover:text-[#AA1A2D]">Cookie Policy</a></li>
           </ul>
         </div>
       </div>
@@ -1047,7 +1142,7 @@
               class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
             />
 
-            <p data-error="name" class="mt-1 hidden text-sm text-red-300"></p>
+            <p data-error="businessName" class="mt-1 hidden text-sm text-red-300"></p>
           </div>
 
           <!-- Contact Name -->
@@ -1065,7 +1160,7 @@
               class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
             />
 
-            <p data-error="contactName" class="mt-1 hidden text-sm text-red-300"></p>
+            <p data-error="yourName" class="mt-1 hidden text-sm text-red-300"></p>
           </div>
 
           <!-- Phone -->
@@ -1198,7 +1293,7 @@
           class="form-input w-full border-0 border-b border-white/30 py-3 text-base text-white outline-none placeholder:text-white/40 focus:border-white"
         />
 
-        <p data-error="contactName" class="mt-1 hidden text-sm text-red-300"></p>
+        <p data-error="yourName" class="mt-1 hidden text-sm text-red-300"></p>
       </div>
 
       <!-- Phone -->
